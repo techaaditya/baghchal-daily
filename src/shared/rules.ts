@@ -1,6 +1,8 @@
 import type { BoardState, Cell, Move, Side } from './types';
 
 export const SIZE = 5;
+export const N_POINTS = SIZE * SIZE;
+export const CAPTURES_TO_WIN = 5;
 
 const ORTHO: ReadonlyArray<[number, number]> = [
   [-1, 0],
@@ -22,6 +24,11 @@ export const indexOf = (r: number, c: number): number => r * SIZE + c;
 export const inside = (r: number, c: number): boolean =>
   r >= 0 && r < SIZE && c >= 0 && c < SIZE;
 
+/** Algebraic point label matching rules.md §6: 0 -> "A1", 12 -> "C3", 24 -> "E5". */
+export const coordOf = (p: number): string =>
+  `${String.fromCharCode(65 + colOf(p))}${rowOf(p) + 1}`;
+
+/** A point carries diagonal lines iff (row + col) is even (rules.md §1). */
 export const hasDiagonals = (p: number): boolean =>
   (rowOf(p) + colOf(p)) % 2 === 0;
 
@@ -29,7 +36,7 @@ export const dirsAt = (p: number): ReadonlyArray<[number, number]> =>
   hasDiagonals(p) ? [...ORTHO, ...DIAG] : ORTHO;
 
 export const START_STATE: BoardState = {
-  cells: Array.from({ length: 25 }, (_, i): Cell =>
+  cells: Array.from({ length: N_POINTS }, (_, i): Cell =>
     i === 0 || i === 4 || i === 20 || i === 24 ? 'T' : '.'
   ),
   hand: 20,
@@ -42,15 +49,30 @@ export function encodeState(s: BoardState): string {
 }
 
 export function decodeState(key: string): BoardState {
-  const [boardStr, handStr, capStr, turnStr] = key.split('|');
-  if (!boardStr || boardStr.length !== 25) {
-    throw new Error(`Invalid board key: ${key}`);
+  const parts = key.split('|');
+  if (parts.length !== 4) {
+    throw new Error(`Invalid board key format: ${key}`);
+  }
+  const [boardStr, handStr, capStr, turnStr] = parts;
+  if (!boardStr || boardStr.length !== N_POINTS || !/^[.TG]{25}$/.test(boardStr)) {
+    throw new Error(`Invalid board cells in key: ${key}`);
+  }
+  const hand = Number(handStr);
+  const captured = Number(capStr);
+  if (!Number.isInteger(hand) || hand < 0 || hand > 20) {
+    throw new Error(`Invalid goats in hand in key: ${key}`);
+  }
+  if (!Number.isInteger(captured) || captured < 0 || captured > CAPTURES_TO_WIN) {
+    throw new Error(`Invalid captured count in key: ${key}`);
+  }
+  if (turnStr !== 'T' && turnStr !== 'G') {
+    throw new Error(`Invalid turn in key: ${key}`);
   }
   return {
     cells: boardStr.split('') as Cell[],
-    hand: Number(handStr),
-    captured: Number(capStr),
-    turn: turnStr as Side,
+    hand,
+    captured,
+    turn: turnStr,
   };
 }
 
@@ -61,13 +83,27 @@ export function encodeMove(m: Move): string {
 
 export function decodeMove(str: string): Move {
   if (str.startsWith('+')) {
-    return { from: null, to: Number(str.slice(1)) };
+    const to = Number(str.slice(1));
+    if (!Number.isInteger(to) || to < 0 || to >= N_POINTS) {
+      throw new Error(`Invalid placement move: ${str}`);
+    }
+    return { from: null, to };
   }
   const isJump = str.endsWith('j');
   const raw = isJump ? str.slice(0, -1) : str;
   const [fromStr, toStr] = raw.split('>');
   const from = Number(fromStr);
   const to = Number(toStr);
+  if (
+    !Number.isInteger(from) ||
+    !Number.isInteger(to) ||
+    from < 0 ||
+    from >= N_POINTS ||
+    to < 0 ||
+    to >= N_POINTS
+  ) {
+    throw new Error(`Invalid move: ${str}`);
+  }
   if (!isJump) return { from, to };
   const over = indexOf(
     (rowOf(from) + rowOf(to)) / 2,
@@ -76,17 +112,24 @@ export function decodeMove(str: string): Move {
   return { from, to, over };
 }
 
+export function formatMoveHuman(moveStr: string): string {
+  const m = decodeMove(moveStr);
+  if (m.from === null) return `Place ${coordOf(m.to)}`;
+  if (m.over !== undefined) return `${coordOf(m.from)} × ${coordOf(m.to)}`;
+  return `${coordOf(m.from)} → ${coordOf(m.to)}`;
+}
+
 export function legalMoves(s: BoardState): Move[] {
   const out: Move[] = [];
 
   if (s.turn === 'G') {
     if (s.hand > 0) {
-      for (let i = 0; i < 25; i++) {
+      for (let i = 0; i < N_POINTS; i++) {
         if (s.cells[i] === '.') out.push({ from: null, to: i });
       }
       return out;
     }
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < N_POINTS; i++) {
       if (s.cells[i] !== 'G') continue;
       const r0 = rowOf(i);
       const c0 = colOf(i);
@@ -101,7 +144,7 @@ export function legalMoves(s: BoardState): Move[] {
     return out;
   }
 
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < N_POINTS; i++) {
     if (s.cells[i] !== 'T') continue;
     const r0 = rowOf(i);
     const c0 = colOf(i);
@@ -129,15 +172,21 @@ export function applyMove(s: BoardState, m: Move): BoardState {
   let { hand, captured } = s;
 
   if (m.from === null) {
-    if (cells[m.to] !== '.' || hand <= 0) {
+    if (s.turn !== 'G' || cells[m.to] !== '.' || hand <= 0) {
       throw new Error(`Illegal placement move: ${encodeMove(m)}`);
     }
     cells[m.to] = 'G';
     hand -= 1;
   } else {
+    if (cells[m.from] !== s.turn || cells[m.to] !== '.') {
+      throw new Error(`Illegal slide/jump move: ${encodeMove(m)}`);
+    }
     cells[m.to] = cells[m.from];
     cells[m.from] = '.';
     if (m.over !== undefined) {
+      if (s.turn !== 'T' || cells[m.over] !== 'G') {
+        throw new Error(`Illegal capture move: ${encodeMove(m)}`);
+      }
       cells[m.over] = '.';
       captured += 1;
     }
@@ -151,19 +200,24 @@ export function applyMove(s: BoardState, m: Move): BoardState {
   };
 }
 
+/**
+ * Authoritative terminal check matching bagh_core/state.py (rules.md §4):
+ * - Tigers win immediately at 5 captures.
+ * - Immobilisation is evaluated for the side to move:
+ *   - Tigers with no legal moves -> Goats win ('G').
+ *   - Goats with no legal moves -> Tigers win ('T', goat_stuck_is_loss = true).
+ */
 export function winnerOf(s: BoardState): Side | null {
-  if (s.captured >= 5) return 'T';
-  if (s.turn === 'T' && legalMoves(s).length === 0) return 'G';
-  if (s.turn === 'G') {
-    const tigerProbe: BoardState = { ...s, turn: 'T' };
-    if (legalMoves(tigerProbe).length === 0) return 'G';
+  if (s.captured >= CAPTURES_TO_WIN) return 'T';
+  if (legalMoves(s).length === 0) {
+    return s.turn === 'T' ? 'G' : 'T';
   }
   return null;
 }
 
 export function boardEdges(): Array<[number, number]> {
   const edges: Array<[number, number]> = [];
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < N_POINTS; i++) {
     const r = rowOf(i);
     const c = colOf(i);
     for (const [dr, dc] of dirsAt(i)) {
