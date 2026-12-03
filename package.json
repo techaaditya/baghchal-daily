@@ -1,8 +1,8 @@
 {
   "private": true,
-  "name": "baghchal-daily",
-  "version": "0.1.0",
-  "license": "MIT",
+  "name": "bagchal-daily",
+  "version": "0.0.0",
+  "license": "BSD-3-Clause",
   "type": "module",
   "scripts": {
     "build": "vite build",

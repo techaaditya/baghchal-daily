@@ -38,7 +38,7 @@
 
 ## 4. Final 10-Minute QA Gate Before Submitting
 - [ ] `devvit upload` succeeded; **did NOT run `devvit publish`**.
-- [ ] App listing link active: `https://developers.reddit.com/apps/baghchal-daily`.
+- [ ] App listing link active: `https://developers.reddit.com/apps/bagchal-daily`.
 - [ ] Public test subreddit (`r/BaghChalDaily`, `< 200` members) has live pinned Demo Post.
 - [ ] 20+ real friends/classmates played Puzzle #1 so Crowd Heatmap has authentic percentages + comments.
 - [ ] Tested in incognito / alt account: goal understood in `< 10s`, first move in `< 15s`.
