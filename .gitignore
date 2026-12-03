@@ -16,3 +16,5 @@ tests/fixtures/diff_positions.json
 Thumbs.db
 .vscode/
 .idea/
+__pycache__/
+*.pyc

@@ -14,7 +14,7 @@ import {
   saveAttemptAndMaybeSolve,
   type DevvitRedis,
 } from './store';
-import rawPuzzles from './puzzles.sample.json';
+import rawPuzzles from './puzzles.json';
 
 const PUZZLES = rawPuzzles as unknown as PuzzleRecord[];
 

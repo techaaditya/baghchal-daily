@@ -1,0 +1,3534 @@
+[
+  {
+    "id": "BC-0001",
+    "number": 1,
+    "dayLabel": "Mon",
+    "kind": "trap",
+    "difficulty": "easy",
+    "side": "G",
+    "par": 2,
+    "goal": "Trap all 4 tigers in 2 moves",
+    "start": "GGGTTGGG.GGGTGGGGTGGGGGGG|0|0|G",
+    "botPicks": {
+      "greedy": "9>8",
+      "phantom": "9>8",
+      "alphazero": "9>8"
+    },
+    "nodes": {
+      "GGGTTGGG.GGGTGGGGTGGGGGGG|0|0|G": {
+        "moves": {
+          "2>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C3\u00d7C1 to capture a goat!",
+            "reply": "12>2j"
+          },
+          "7>8": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "12>7",
+            "next": "GGGTTGGTGGGG.GGGGTGGGGGGG|0|0|G",
+            "why": "Brilliant! C2\u2192D2 plugs D2 from the center, luring the C3 tiger into a dead end."
+          },
+          "9>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Classic trap! Greedy, Phantom, and AlphaZero all fell for E2\u2192D2 \u2014 vacating E2 lets the corner tiger escape.",
+            "reply": "4>9"
+          },
+          "13>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D1\u00d7D3 to capture a goat!",
+            "reply": "3>13j"
+          },
+          "14>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E1\u00d7E3 to capture a goat!",
+            "reply": "4>14j"
+          }
+        }
+      },
+      "GGGTTGGTGGGG.GGGGTGGGGGGG|0|0|G": {
+        "moves": {
+          "6>12": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C2\u2192B2.",
+            "reply": "7>6"
+          },
+          "8>12": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with D1\u2192D2.",
+            "reply": "3>8"
+          },
+          "11>12": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "B3\u2192C3 seals the last escape \u2014 all four tigers are locked!"
+          },
+          "13>12": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D1\u00d7D3 to capture a goat!",
+            "reply": "3>13j"
+          },
+          "16>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192B4.",
+            "reply": "17>16"
+          },
+          "18>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192D4.",
+            "reply": "17>18"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0002",
+    "number": 2,
+    "dayLabel": "Tue",
+    "kind": "hold",
+    "difficulty": "medium",
+    "side": "T",
+    "par": 2,
+    "goal": "Hold the draw as Tigers (2 moves)",
+    "start": ".GGT.TGG.G.GGGGG.GG.TGT.G|5|1|T",
+    "botPicks": {
+      "greedy": "20>10j",
+      "phantom": "20>16",
+      "alphazero": "20>10j"
+    },
+    "nodes": {
+      ".GGT.TGG.G.GGGGG.GG.TGT.G|5|1|T": {
+        "moves": {
+          "3>4": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D2.",
+            "reply": "+8"
+          },
+          "3>8": {
+            "ok": true,
+            "wdl": "D",
+            "reply": "+10",
+            "next": ".GG..TGGTGGGGGGG.GG.TGT.G|4|1|T",
+            "why": "Ice-cold! D1\u2192D2 claims central breathing room before Goats can build a wall."
+          },
+          "5>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D2.",
+            "reply": "+8"
+          },
+          "5>10": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D2.",
+            "reply": "+8"
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Too passive \u2014 Goats claim D2 and squeeze all four tigers out of air.",
+            "reply": "+8"
+          },
+          "20>10j": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Greedy bait! Capturing A5\u00d7A3 lets Goats drop on A5 and lock your remaining tigers.",
+            "reply": "+20"
+          },
+          "22>16": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D2.",
+            "reply": "+8"
+          },
+          "22>23": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          }
+        }
+      },
+      ".GG..TGGTGGGGGGG.GG.TGT.G|4|1|T": {
+        "moves": {
+          "5>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D2.",
+            "reply": "+8"
+          },
+          "8>4": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D2.",
+            "reply": "+8"
+          },
+          "8>16j": {
+            "ok": true,
+            "wdl": "D",
+            "solved": true,
+            "why": "D2\u00d7B4 is the only move that holds the draw!"
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A5.",
+            "reply": "+20"
+          },
+          "22>16": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D1.",
+            "reply": "+3"
+          },
+          "22>23": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0003",
+    "number": 3,
+    "dayLabel": "Wed",
+    "kind": "trap",
+    "difficulty": "medium",
+    "side": "G",
+    "par": 3,
+    "goal": "Trap all 4 tigers in 3 moves",
+    "start": "GTGG.GGGGTGGG.GGGGGTGGGGT|0|1|G",
+    "botPicks": {
+      "greedy": "14>13",
+      "phantom": "8>13",
+      "alphazero": "3>4"
+    },
+    "nodes": {
+      "GTGG.GGGGTGGG.GGGGGTGGGGT|0|1|G": {
+        "moves": {
+          "3>4": {
+            "ok": false,
+            "wdl": "D",
+            "why": "AlphaZero blundered here! Stepping D1\u2192E1 exposes a diagonal jump for the B1 tiger.",
+            "reply": "1>3j"
+          },
+          "8>4": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "9>8",
+            "next": "GTGGGGGGT.GGG.GGGGGTGGGGT|0|1|G",
+            "why": "Razor-sharp! D2\u2192E1 seals the top corner and forces the E2 tiger inward."
+          },
+          "8>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Pulling back to D3 hands the E2 tiger the vital D2 square.",
+            "reply": "9>8"
+          },
+          "12>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7C3 to capture a goat!",
+            "reply": "24>12j"
+          },
+          "14>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Vacating E3 opens an instant escape hatch for the E2 tiger.",
+            "reply": "9>14"
+          },
+          "18>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with E4\u2192D4.",
+            "reply": "19>18"
+          }
+        }
+      },
+      "GTGGGGGGT.GGG.GGGGGTGGGGT|0|1|G": {
+        "moves": {
+          "4>9": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "8>4",
+            "next": "GTGGTGGG.GGGG.GGGGGTGGGGT|0|1|G",
+            "why": "Sharp! E1\u2192E2 shrinks the net \u2014 finish the trap."
+          },
+          "12>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7C3 to capture a goat!",
+            "reply": "24>12j"
+          },
+          "14>9": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with E4\u2192E3.",
+            "reply": "19>14"
+          },
+          "14>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with E4\u2192E3.",
+            "reply": "19>14"
+          },
+          "18>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E4\u00d7E2 to capture a goat!",
+            "reply": "19>9j"
+          }
+        }
+      },
+      "GTGGTGGG.GGGG.GGGGGTGGGGT|0|1|G": {
+        "moves": {
+          "2>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E1\u00d7C1 to capture a goat!",
+            "reply": "4>2j"
+          },
+          "3>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces B1\u00d7D1 to capture a goat!",
+            "reply": "1>3j"
+          },
+          "7>8": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "C2\u2192D2 seals the last escape \u2014 all four tigers are locked!"
+          },
+          "9>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E4\u00d7E2 to capture a goat!",
+            "reply": "19>9j"
+          },
+          "12>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7C3 to capture a goat!",
+            "reply": "24>12j"
+          },
+          "12>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7C3 to capture a goat!",
+            "reply": "24>12j"
+          },
+          "14>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E1\u00d7E3 to capture a goat!",
+            "reply": "4>14j"
+          },
+          "14>13": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Tempting, but the tiger pounces E1\u00d7E3 to capture a goat!",
+            "reply": "4>14j"
+          },
+          "18>13": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with E1\u2192D2.",
+            "reply": "4>8"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0004",
+    "number": 4,
+    "dayLabel": "Thu",
+    "kind": "strike",
+    "difficulty": "medium",
+    "side": "T",
+    "par": 3,
+    "goal": "Win as Tigers in 3 moves",
+    "start": "T.GGTGGGGG.GGGG.GGGGGTTG.|0|3|T",
+    "botPicks": {
+      "greedy": "22>24j",
+      "phantom": "22>10j",
+      "alphazero": "22>10j"
+    },
+    "nodes": {
+      "T.GGTGGGGG.GGGG.GGGGGTTG.|0|3|T": {
+        "moves": {
+          "0>1": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B2\u2192A3.",
+            "reply": "6>10"
+          },
+          "0>10j": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "18>24",
+            "next": "..GGT.GGGGTGGGG.GG.GGTTGG|0|4|T",
+            "why": "Decisive! A1\u00d7A3 rips open the left flank for an unstoppable 5th capture."
+          },
+          "22>24j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Wrong capture! Greedy took on E5, giving Goats time to seal A3.",
+            "reply": "6>10"
+          },
+          "22>10j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Phantom and AlphaZero fell for C5\u00d7A3 \u2014 Goats slide C4\u2192C5 and survive.",
+            "reply": "17>22"
+          }
+        }
+      },
+      "..GGT.GGGGTGGGG.GG.GGTTGG|0|4|T": {
+        "moves": {
+          "10>5": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with C1\u2192B1.",
+            "reply": "2>1"
+          },
+          "10>15": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "2>1",
+            "next": ".G.GT.GGGG.GGGGTGG.GGTTGG|0|4|T",
+            "why": "Forcing! A3\u2192A4 sets up an unstoppable strike."
+          },
+          "22>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with C1\u2192B1.",
+            "reply": "2>1"
+          }
+        }
+      },
+      ".G.GT.GGGG.GGGGTGG.GGTTGG|0|4|T": {
+        "moves": {
+          "4>2j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "E1\u00d7C1 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "15>10": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          },
+          "22>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          },
+          "22>10j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "C5\u00d7A3 clinches the 5th capture \u2014 Tigers win!"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0005",
+    "number": 5,
+    "dayLabel": "Fri",
+    "kind": "hold",
+    "difficulty": "hard",
+    "side": "T",
+    "par": 2,
+    "goal": "Hold the draw as Tigers (2 moves)",
+    "start": "GGT......G..GTGT.GGT.GGG.|10|0|T",
+    "botPicks": {
+      "greedy": "13>11j",
+      "phantom": "2>8",
+      "alphazero": "15>16"
+    },
+    "nodes": {
+      "GGT......G..GTGT.GGT.GGG.|10|0|T": {
+        "moves": {
+          "2>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "2>6": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "2>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "2>8": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drifting inward lets Goats plant on E5 and seal the flank.",
+            "reply": "+24"
+          },
+          "13>8": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E1.",
+            "reply": "+4"
+          },
+          "13>11j": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Greedy fell for the poisoned goat \u2014 Goats immediately drop on D3 to trap you.",
+            "reply": "+13"
+          },
+          "15>10": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E5.",
+            "reply": "+24"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Leaving E5 open hands Goats a winning cage on the right edge.",
+            "reply": "+24"
+          },
+          "15>20": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E5.",
+            "reply": "+24"
+          },
+          "19>24": {
+            "ok": true,
+            "wdl": "D",
+            "reply": "+11",
+            "next": "GGT......G.GGTGT.GG..GGGT|9|0|T",
+            "why": "Only saving move! E4\u2192E5 anchors the bottom-right corner against the encirclement."
+          }
+        }
+      },
+      "GGT......G.GGTGT.GG..GGGT|9|0|T": {
+        "moves": {
+          "2>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "2>6": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "2>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "2>8": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "13>8": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "15>10": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "15>16": {
+            "ok": true,
+            "wdl": "D",
+            "solved": true,
+            "why": "A4\u2192B4 is the only move that holds the draw!"
+          },
+          "15>20": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          },
+          "24>19": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B4.",
+            "reply": "+16"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0006",
+    "number": 6,
+    "dayLabel": "Sat",
+    "kind": "trap",
+    "difficulty": "hard",
+    "side": "G",
+    "par": 3,
+    "goal": "Trap all 4 tigers in 3 moves",
+    "start": "TG.TGG.TGGGGGGGTGGGGGGGGG|0|1|G",
+    "botPicks": {
+      "greedy": "1>6",
+      "phantom": "11>6",
+      "alphazero": "1>6"
+    },
+    "nodes": {
+      "TG.TGG.TGGGGGGGTGGGGGGGGG|0|1|G": {
+        "moves": {
+          "1>2": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D1\u00d7B1 to capture a goat!",
+            "reply": "3>1j"
+          },
+          "1>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Greedy and AlphaZero stepped B1\u2192B2, letting the D1 tiger slip onto C1.",
+            "reply": "3>2"
+          },
+          "5>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A1\u00d7C1 to capture a goat!",
+            "reply": "0>2j"
+          },
+          "8>2": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "0>6",
+            "next": ".GGTGGTT.GGGGGGTGGGGGGGGG|0|1|G",
+            "why": "Surgical! D2\u2192C1 shuts down both top tigers at once and starts a forced 3-move trap."
+          },
+          "10>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A1\u00d7A3 to capture a goat!",
+            "reply": "0>10j"
+          },
+          "11>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Phantom fell for B3\u2192B2 \u2014 abandoning C1 allows a devastating A1\u00d7C1 capture!",
+            "reply": "0>2j"
+          },
+          "12>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A1\u00d7C3 to capture a goat!",
+            "reply": "0>12j"
+          }
+        }
+      },
+      ".GGTGGTT.GGGGGGTGGGGGGGGG|0|1|G": {
+        "moves": {
+          "1>0": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D1\u00d7B1 to capture a goat!",
+            "reply": "3>1j"
+          },
+          "2>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with D1\u2192C1.",
+            "reply": "3>2"
+          },
+          "4>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with D1\u2192E1.",
+            "reply": "3>4"
+          },
+          "5>0": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A4\u00d7A2 to capture a goat!",
+            "reply": "15>5j"
+          },
+          "9>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C2\u00d7E2 to capture a goat!",
+            "reply": "7>9j"
+          },
+          "12>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B2\u2192C3.",
+            "reply": "6>12"
+          },
+          "13>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D1\u00d7D3 to capture a goat!",
+            "reply": "3>13j"
+          },
+          "14>8": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "6>0",
+            "next": "TGGTGG.TGGGGGG.TGGGGGGGGG|0|1|G",
+            "why": "Sharp! E3\u2192D2 shrinks the net \u2014 finish the trap."
+          }
+        }
+      },
+      "TGGTGG.TGGGGGG.TGGGGGGGGG|0|1|G": {
+        "moves": {
+          "1>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D1\u00d7B1 to capture a goat!",
+            "reply": "3>1j"
+          },
+          "2>6": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Tempting, but the tiger pounces A1\u00d7C1 to capture a goat!",
+            "reply": "0>2j"
+          },
+          "5>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C2\u00d7A2 to capture a goat!",
+            "reply": "7>5j"
+          },
+          "8>14": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with A1\u2192B2.",
+            "reply": "0>6"
+          },
+          "9>14": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C2\u00d7E2 to capture a goat!",
+            "reply": "7>9j"
+          },
+          "10>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A1\u00d7A3 to capture a goat!",
+            "reply": "0>10j"
+          },
+          "11>6": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "B3\u2192B2 seals the last escape \u2014 all four tigers are locked!"
+          },
+          "12>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A1\u00d7C3 to capture a goat!",
+            "reply": "0>12j"
+          },
+          "13>14": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D1\u00d7D3 to capture a goat!",
+            "reply": "3>13j"
+          },
+          "18>14": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with A1\u2192B2.",
+            "reply": "0>6"
+          },
+          "19>14": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with A1\u2192B2.",
+            "reply": "0>6"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0007",
+    "number": 7,
+    "dayLabel": "Sun",
+    "kind": "strike",
+    "difficulty": "boss",
+    "side": "T",
+    "par": 3,
+    "goal": "Win as Tigers in 3 moves",
+    "start": "..GGGGTT.GG.GGGGGGGTT.GGG|0|4|T",
+    "botPicks": {
+      "greedy": "20>21",
+      "phantom": "6>11",
+      "alphazero": "6>0"
+    },
+    "nodes": {
+      "..GGGGTT.GG.GGGGGGGTT.GGG|0|4|T": {
+        "moves": {
+          "6>0": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Retreating to the corner lets Goats jump into B2 and kill the attack.",
+            "reply": "2>6"
+          },
+          "6>1": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with C1\u2192D2.",
+            "reply": "2>8"
+          },
+          "6>11": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Pulling the B2 tiger down lets Goats seal the B-file with B4\u2192B5.",
+            "reply": "16>21"
+          },
+          "7>8": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "2>1",
+            "next": ".G.GGGT.TGG.GGGGGGGTT.GGG|0|4|T",
+            "why": "Quiet killer! C2\u2192D2 threatens a double-capture fork that Goats cannot parry."
+          },
+          "20>21": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too slow \u2014 Goats step C3\u2192B3 and neutralize the hunting lanes.",
+            "reply": "12>11"
+          }
+        }
+      },
+      ".G.GGGT.TGG.GGGGGGGTT.GGG|0|4|T": {
+        "moves": {
+          "6>0": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192B2.",
+            "reply": "1>6"
+          },
+          "6>2": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192B2.",
+            "reply": "1>6"
+          },
+          "6>7": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192B2.",
+            "reply": "1>6"
+          },
+          "6>11": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "1>0",
+            "next": "G..GGG..TGGTGGGGGGGTT.GGG|0|4|T",
+            "why": "Forcing! B2\u2192B3 sets up an unstoppable strike."
+          },
+          "8>2": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          },
+          "8>7": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1\u2192D2.",
+            "reply": "3>8"
+          },
+          "20>21": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with C3\u2192B3.",
+            "reply": "12>11"
+          }
+        }
+      },
+      "G..GGG..TGGTGGGGGGGTT.GGG|0|4|T": {
+        "moves": {
+          "8>2": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B4\u2192B5.",
+            "reply": "16>21"
+          },
+          "8>7": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B4\u2192B5.",
+            "reply": "16>21"
+          },
+          "11>6": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A1\u2192B1.",
+            "reply": "0>1"
+          },
+          "11>21j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "B3\u00d7B5 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "20>21": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with A4\u2192A5.",
+            "reply": "15>20"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0008",
+    "number": 8,
+    "dayLabel": "Mon",
+    "kind": "trap",
+    "difficulty": "easy",
+    "side": "G",
+    "par": 2,
+    "goal": "Trap all 4 tigers in 2 moves",
+    "start": "GTGGGG.TTGGGGGGGTGGGGGGGG|0|0|G",
+    "botPicks": {
+      "greedy": "0>6",
+      "phantom": "0>6",
+      "alphazero": "0>6"
+    },
+    "nodes": {
+      "GTGGGG.TTGGGGGGGTGGGGGGGG|0|0|G": {
+        "moves": {
+          "0>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "All three bots fell for A1\u2192B2 \u2014 vacating the corner lets the B1 tiger slip into A1!",
+            "reply": "1>0"
+          },
+          "2>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B1\u2192C1.",
+            "reply": "1>2"
+          },
+          "5>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C2\u00d7A2 to capture a goat!",
+            "reply": "7>5j"
+          },
+          "10>6": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "16>10",
+            "next": "GTGGGGGTTGTGGGGG.GGGGGGGG|0|0|G",
+            "why": "Clean finish! A3\u2192B2 draws the lower tiger out so you can lock all four next move."
+          },
+          "11>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces B1\u00d7B3 to capture a goat!",
+            "reply": "1>11j"
+          },
+          "12>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C2\u2192C3.",
+            "reply": "7>12"
+          }
+        }
+      },
+      "GTGGGGGTTGTGGGGG.GGGGGGGG|0|0|G": {
+        "moves": {
+          "11>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces B1\u00d7B3 to capture a goat!",
+            "reply": "1>11j"
+          },
+          "12>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A3\u00d7C3 to capture a goat!",
+            "reply": "10>12j"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with A3\u2192A4.",
+            "reply": "10>15"
+          },
+          "17>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C2\u00d7C4 to capture a goat!",
+            "reply": "7>17j"
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A3\u00d7A5 to capture a goat!",
+            "reply": "10>20j"
+          },
+          "21>16": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "B5\u2192B4 seals the last escape \u2014 all four tigers are locked!"
+          },
+          "22>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A3\u00d7C5 to capture a goat!",
+            "reply": "10>22j"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0009",
+    "number": 9,
+    "dayLabel": "Tue",
+    "kind": "hold",
+    "difficulty": "medium",
+    "side": "T",
+    "par": 2,
+    "goal": "Hold the draw as Tigers (2 moves)",
+    "start": ".T..TGGGG.GGG.TGGGT.G.G..|8|0|T",
+    "botPicks": {
+      "greedy": "14>2j",
+      "phantom": "4>3",
+      "alphazero": "1>0"
+    },
+    "nodes": {
+      ".T..TGGGG.GGG.TGGGT.G.G..|8|0|T": {
+        "moves": {
+          "1>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Hiding in A1 lets Goats drop on C1 and suffocate the top rank.",
+            "reply": "+2"
+          },
+          "1>2": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D1.",
+            "reply": "+3"
+          },
+          "4>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Phantom nudged E1\u2192D1, walking straight into the C1 blockade.",
+            "reply": "+2"
+          },
+          "4>9": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D1.",
+            "reply": "+3"
+          },
+          "14>9": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E4.",
+            "reply": "+19"
+          },
+          "14>13": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E3.",
+            "reply": "+14"
+          },
+          "14>19": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D1.",
+            "reply": "+3"
+          },
+          "14>2j": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Greedy grabbed the bait on C1 \u2014 Goats drop on D1 and trap every tiger.",
+            "reply": "+3"
+          },
+          "18>13": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "18>19": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "18>23": {
+            "ok": true,
+            "wdl": "D",
+            "reply": "+3",
+            "next": ".T.GTGGGG.GGG.TGGG..G.GT.|7|0|T",
+            "why": "Cool under fire! D4\u2192D5 keeps escape corridors open before Goats can seal C1."
+          },
+          "18>24": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D1.",
+            "reply": "+3"
+          }
+        }
+      },
+      ".T.GTGGGG.GGG.TGGG..G.GT.|7|0|T": {
+        "moves": {
+          "1>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          },
+          "1>2": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E2.",
+            "reply": "+9"
+          },
+          "4>9": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          },
+          "4>2j": {
+            "ok": true,
+            "wdl": "D",
+            "solved": true,
+            "why": "E1\u00d7C1 is the only move that holds the draw!"
+          },
+          "14>9": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          },
+          "14>13": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          },
+          "14>18": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          },
+          "14>19": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          },
+          "14>2j": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E4.",
+            "reply": "+19"
+          },
+          "23>18": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          },
+          "23>21j": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0010",
+    "number": 10,
+    "dayLabel": "Wed",
+    "kind": "trap",
+    "difficulty": "medium",
+    "side": "G",
+    "par": 3,
+    "goal": "Trap all 4 tigers in 3 moves",
+    "start": ".GG.G.GGGGGT.GGGTGTGTGGG.|0|4|G",
+    "botPicks": {
+      "greedy": "17>12",
+      "phantom": "7>12",
+      "alphazero": "19>24"
+    },
+    "nodes": {
+      ".GG.G.GGGGGT.GGGTGTGTGGG.|0|4|G": {
+        "moves": {
+          "1>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B3\u00d7B1 to capture a goat!",
+            "reply": "11>1j"
+          },
+          "2>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192C3.",
+            "reply": "16>12"
+          },
+          "4>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192C3.",
+            "reply": "11>12"
+          },
+          "6>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Too loose \u2014 the tiger slips away with D4\u2192C3.",
+            "reply": "18>12"
+          },
+          "6>5": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Too loose \u2014 the tiger slips away with D4\u2192C3.",
+            "reply": "18>12"
+          },
+          "6>12": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces D4\u00d7B2 to capture a goat!",
+            "reply": "18>6j"
+          },
+          "7>12": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "18>24",
+            "next": ".GG.G.G.GGGTGGGGTG.GTGGGT|0|4|G",
+            "why": "Clinical! C2\u2192C3 cuts the board in half, leaving the tigers nowhere to run."
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces D4\u00d7D2 to capture a goat!",
+            "reply": "18>8j"
+          },
+          "8>12": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D2 to capture a goat!",
+            "reply": "16>8j"
+          },
+          "10>5": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces A5\u00d7A3 to capture a goat!",
+            "reply": "20>10j"
+          },
+          "13>12": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B3\u00d7D3 to capture a goat!",
+            "reply": "11>13j"
+          },
+          "17>12": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Wrong goat into C3! Greedy vacated C4, letting the B4 tiger escape.",
+            "reply": "16>17"
+          },
+          "19>24": {
+            "ok": false,
+            "wdl": "L",
+            "why": "AlphaZero chased the corner while the B4 tiger strolled right into C3.",
+            "reply": "16>12"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192C3.",
+            "reply": "16>12"
+          }
+        }
+      },
+      ".GG.G.G.GGGTGGGGTG.GTGGGT|0|4|G": {
+        "moves": {
+          "1>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B3\u00d7B1 to capture a goat!",
+            "reply": "11>1j"
+          },
+          "2>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "2>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "4>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "6>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "6>5": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "6>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "8>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "10>5": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "12>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "12>18": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces E5\u00d7C3 to capture a goat!",
+            "reply": "24>12j"
+          },
+          "13>18": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B3\u00d7D3 to capture a goat!",
+            "reply": "11>13j"
+          },
+          "14>18": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces E5\u00d7E3 to capture a goat!",
+            "reply": "24>14j"
+          },
+          "17>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192C4.",
+            "reply": "16>17"
+          },
+          "19>18": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "24>19",
+            "next": ".GG.G.G.GGGTGGGGTGGTTGGG.|0|4|G",
+            "why": "Sharp! E4\u2192D4 shrinks the net \u2014 finish the trap."
+          },
+          "22>18": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces A5\u00d7C5 to capture a goat!",
+            "reply": "20>22j"
+          },
+          "23>18": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "24>23",
+            "next": ".GG.G.G.GGGTGGGGTGGGTGGT.|0|4|G",
+            "why": "Sharp! D5\u2192D4 shrinks the net \u2014 finish the trap."
+          }
+        }
+      },
+      ".GG.G.G.GGGTGGGGTGGTTGGG.|0|4|G": {
+        "moves": {
+          "1>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B3\u00d7B1 to capture a goat!",
+            "reply": "11>1j"
+          },
+          "2>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with E4\u2192E5.",
+            "reply": "19>24"
+          },
+          "2>7": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with E4\u2192E5.",
+            "reply": "19>24"
+          },
+          "4>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with E4\u2192E5.",
+            "reply": "19>24"
+          },
+          "6>0": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192B2.",
+            "reply": "11>6"
+          },
+          "6>5": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192B2.",
+            "reply": "11>6"
+          },
+          "6>7": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192B2.",
+            "reply": "11>6"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D2 to capture a goat!",
+            "reply": "16>8j"
+          },
+          "8>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D2 to capture a goat!",
+            "reply": "16>8j"
+          },
+          "10>5": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces A5\u00d7A3 to capture a goat!",
+            "reply": "20>10j"
+          },
+          "12>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192C3.",
+            "reply": "11>12"
+          },
+          "18>24": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "23>24": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "D5\u2192E5 seals the last escape \u2014 all four tigers are locked!"
+          }
+        }
+      },
+      ".GG.G.G.GGGTGGGGTGGGTGGT.|0|4|G": {
+        "moves": {
+          "1>0": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B3\u00d7B1 to capture a goat!",
+            "reply": "11>1j"
+          },
+          "2>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with D5\u2192E5.",
+            "reply": "23>24"
+          },
+          "2>7": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with D5\u2192E5.",
+            "reply": "23>24"
+          },
+          "4>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with D5\u2192E5.",
+            "reply": "23>24"
+          },
+          "6>0": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192B2.",
+            "reply": "11>6"
+          },
+          "6>5": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192B2.",
+            "reply": "11>6"
+          },
+          "6>7": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with D5\u2192E5.",
+            "reply": "23>24"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D2 to capture a goat!",
+            "reply": "16>8j"
+          },
+          "8>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D2 to capture a goat!",
+            "reply": "16>8j"
+          },
+          "10>5": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces A5\u00d7A3 to capture a goat!",
+            "reply": "20>10j"
+          },
+          "12>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192C3.",
+            "reply": "11>12"
+          },
+          "18>24": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "19>24": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "E4\u2192E5 seals the last escape \u2014 all four tigers are locked!"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0011",
+    "number": 11,
+    "dayLabel": "Thu",
+    "kind": "strike",
+    "difficulty": "medium",
+    "side": "T",
+    "par": 3,
+    "goal": "Win as Tigers in 3 moves",
+    "start": "TG.G.G.GTGG.GTG.G.GGGGGT.|4|2|T",
+    "botPicks": {
+      "greedy": "13>11j",
+      "phantom": "0>2j",
+      "alphazero": "8>2"
+    },
+    "nodes": {
+      "TG.G.G.GTGG.GTG.G.GGGGGT.|4|2|T": {
+        "moves": {
+          "0>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with C1.",
+            "reply": "+2"
+          },
+          "0>2j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B3.",
+            "reply": "+11"
+          },
+          "8>2": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B3.",
+            "reply": "+11"
+          },
+          "8>4": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B3.",
+            "reply": "+11"
+          },
+          "8>6j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B3.",
+            "reply": "+11"
+          },
+          "13>11j": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "+2",
+            "next": "TGGG.G.GTGGT..G.G.GGGGGT.|3|3|T",
+            "why": "Forcing! D3\u00d7B3 sets up an unstoppable strike."
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B3.",
+            "reply": "+11"
+          }
+        }
+      },
+      "TGGG.G.GTGGT..G.G.GGGGGT.|3|3|T": {
+        "moves": {
+          "0>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "8>4": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "8>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "8>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E1.",
+            "reply": "+4"
+          },
+          "8>6j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "11>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "11>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with C3.",
+            "reply": "+12"
+          },
+          "23>13j": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "+4",
+            "next": "TGGGGG.GTGGT.TG.G..GGGG..|2|4|T",
+            "why": "Forcing! D5\u00d7D3 sets up an unstoppable strike."
+          }
+        }
+      },
+      "TGGGGG.GTGGT.TG.G..GGGG..|2|4|T": {
+        "moves": {
+          "0>6": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A1.",
+            "reply": "+0"
+          },
+          "8>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B2.",
+            "reply": "+6"
+          },
+          "8>6j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "D2\u00d7B2 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "11>6": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B3.",
+            "reply": "+11"
+          },
+          "11>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B2.",
+            "reply": "+6"
+          },
+          "13>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B2.",
+            "reply": "+6"
+          },
+          "13>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B2.",
+            "reply": "+6"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0012",
+    "number": 12,
+    "dayLabel": "Fri",
+    "kind": "hold",
+    "difficulty": "hard",
+    "side": "T",
+    "par": 2,
+    "goal": "Hold the draw as Tigers (2 moves)",
+    "start": "T.T..GGGGG..GGG.TGGG.GGTG|6|0|T",
+    "botPicks": {
+      "greedy": "2>10j",
+      "phantom": "2>10j",
+      "alphazero": "2>10j"
+    },
+    "nodes": {
+      "T.T..GGGGG..GGG.TGGG.GGTG|6|0|T": {
+        "moves": {
+          "0>1": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "0>10j": {
+            "ok": true,
+            "wdl": "D",
+            "reply": "+0",
+            "next": "G.T...GGGGT.GGG.TGGG.GGTG|5|1|T",
+            "why": "Accurate! A1\u00d7A3 keeps the fortress intact."
+          },
+          "2>1": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A3.",
+            "reply": "+10"
+          },
+          "2>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "2>10j": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C1.",
+            "reply": "+2"
+          },
+          "16>10": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "16>11": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "16>15": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "16>20": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          }
+        }
+      },
+      "G.T...GGGGT.GGG.TGGG.GGTG|5|1|T": {
+        "moves": {
+          "2>1": {
+            "ok": true,
+            "wdl": "D",
+            "solved": true,
+            "why": "C1\u2192B1 is the only move that holds the draw!"
+          },
+          "2>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "10>5": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "10>11": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "10>15": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "16>11": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "16>15": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "16>20": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0013",
+    "number": 13,
+    "dayLabel": "Sat",
+    "kind": "trap",
+    "difficulty": "hard",
+    "side": "G",
+    "par": 3,
+    "goal": "Trap all 4 tigers in 3 moves",
+    "start": "GGGGGGTTTG.GGGG.TGGGGGGG.|0|2|G",
+    "botPicks": {
+      "greedy": "5>10",
+      "phantom": "11>10",
+      "alphazero": "5>10"
+    },
+    "nodes": {
+      "GGGGGGTTTG.GGGG.TGGGGGGG.|0|2|G": {
+        "moves": {
+          "5>10": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192A4.",
+            "reply": "16>15"
+          },
+          "11>10": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "6>11",
+            "next": "GGGGGG.TTGGTGGG.TGGGGGGG.|0|2|G",
+            "why": "Sharp! B3\u2192A3 shrinks the net \u2014 finish the trap."
+          },
+          "18>24": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D4 to capture a goat!",
+            "reply": "16>18j"
+          },
+          "19>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B2\u2192A3.",
+            "reply": "6>10"
+          },
+          "20>15": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B2\u2192A3.",
+            "reply": "6>10"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B2\u2192A3.",
+            "reply": "6>10"
+          }
+        }
+      },
+      "GGGGGG.TTGGTGGG.TGGGGGGG.|0|2|G": {
+        "moves": {
+          "0>6": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "16>15",
+            "next": ".GGGGGGTTGGTGGGT.GGGGGGG.|0|2|G",
+            "why": "Sharp! A1\u2192B2 shrinks the net \u2014 finish the trap."
+          },
+          "1>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces B3\u00d7B1 to capture a goat!",
+            "reply": "11>1j"
+          },
+          "2>6": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with D2\u2192C1.",
+            "reply": "8>2"
+          },
+          "5>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C2\u00d7A2 to capture a goat!",
+            "reply": "7>5j"
+          },
+          "10>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192A3.",
+            "reply": "11>10"
+          },
+          "10>15": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192A3.",
+            "reply": "16>10"
+          },
+          "12>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B3\u2192C3.",
+            "reply": "11>12"
+          },
+          "18>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D2\u00d7D4 to capture a goat!",
+            "reply": "8>18j"
+          },
+          "19>24": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C2\u2192B2.",
+            "reply": "7>6"
+          },
+          "20>15": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192A5.",
+            "reply": "16>20"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C2\u2192B2.",
+            "reply": "7>6"
+          }
+        }
+      },
+      ".GGGGGGTTGGTGGGT.GGGGGGG.|0|2|G": {
+        "moves": {
+          "1>0": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D2\u00d7B4 to capture a goat!",
+            "reply": "8>16j"
+          },
+          "5>0": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D2\u00d7B4 to capture a goat!",
+            "reply": "8>16j"
+          },
+          "6>0": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D2\u00d7B4 to capture a goat!",
+            "reply": "8>16j"
+          },
+          "10>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with A4\u2192A3.",
+            "reply": "15>10"
+          },
+          "12>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C2\u2192C3.",
+            "reply": "7>12"
+          },
+          "17>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A4\u00d7C4 to capture a goat!",
+            "reply": "15>17j"
+          },
+          "18>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D2\u00d7D4 to capture a goat!",
+            "reply": "8>18j"
+          },
+          "19>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D2\u00d7B4 to capture a goat!",
+            "reply": "8>16j"
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with A4\u2192A5.",
+            "reply": "15>20"
+          },
+          "21>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces B3\u00d7B5 to capture a goat!",
+            "reply": "11>21j"
+          },
+          "22>16": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "C5\u2192B4 seals the last escape \u2014 all four tigers are locked!"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D2\u00d7B4 to capture a goat!",
+            "reply": "8>16j"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0014",
+    "number": 14,
+    "dayLabel": "Sun",
+    "kind": "strike",
+    "difficulty": "boss",
+    "side": "T",
+    "par": 3,
+    "goal": "Win as Tigers in 3 moves",
+    "start": "GG.GTGGGG.GGGGTTGGG.GGGT.|0|3|T",
+    "botPicks": {
+      "greedy": "14>2j",
+      "phantom": "4>2j",
+      "alphazero": "14>9"
+    },
+    "nodes": {
+      "GG.GTGGGG.GGGGTTGGG.GGGT.|0|3|T": {
+        "moves": {
+          "4>9": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192C1.",
+            "reply": "1>2"
+          },
+          "4>2j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D2\u2192E1.",
+            "reply": "8>4"
+          },
+          "14>9": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192C1.",
+            "reply": "1>2"
+          },
+          "14>19": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192C1.",
+            "reply": "1>2"
+          },
+          "14>2j": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "18>14",
+            "next": "GGTGTGGG..GGGGGTGG..GGGT.|0|4|T",
+            "why": "Forcing! E3\u00d7C1 sets up an unstoppable strike."
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192C1.",
+            "reply": "1>2"
+          }
+        }
+      },
+      "GGTGTGGG..GGGGGTGG..GGGT.|0|4|T": {
+        "moves": {
+          "2>8": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "1>2",
+            "next": "G.GGTGGGT.GGGGGTGG..GGGT.|0|4|T",
+            "why": "Forcing! C1\u2192D2 sets up an unstoppable strike."
+          },
+          "4>8": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "3>4",
+            "next": "GGT.GGGGT.GGGGGTGG..GGGT.|0|4|T",
+            "why": "Forcing! E1\u2192D2 sets up an unstoppable strike."
+          },
+          "4>9": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "3>4",
+            "next": "GGT.GGGG.TGGGGGTGG..GGGT.|0|4|T",
+            "why": "Forcing! E1\u2192E2 sets up an unstoppable strike."
+          },
+          "23>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1\u2192D2.",
+            "reply": "3>8"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1\u2192D2.",
+            "reply": "3>8"
+          }
+        }
+      },
+      "G.GGTGGGT.GGGGGTGG..GGGT.|0|4|T": {
+        "moves": {
+          "4>9": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E3\u2192D4.",
+            "reply": "14>18"
+          },
+          "8>9": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E3\u2192D2.",
+            "reply": "14>8"
+          },
+          "8>18j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "D2\u00d7D4 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "23>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A1\u2192B1.",
+            "reply": "0>1"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3\u2192D4.",
+            "reply": "13>18"
+          }
+        }
+      },
+      "GGT.GGGGT.GGGGGTGG..GGGT.|0|4|T": {
+        "moves": {
+          "2>3": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E3\u2192D4.",
+            "reply": "14>18"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E1\u2192D2.",
+            "reply": "4>8"
+          },
+          "8>9": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E3\u2192E4.",
+            "reply": "14>19"
+          },
+          "8>18j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "D2\u00d7D4 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "23>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E1\u2192E2.",
+            "reply": "4>9"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3\u2192D4.",
+            "reply": "13>18"
+          }
+        }
+      },
+      "GGT.GGGG.TGGGGGTGG..GGGT.|0|4|T": {
+        "moves": {
+          "2>3": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E3\u2192D4.",
+            "reply": "14>18"
+          },
+          "2>8": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E3\u2192D4.",
+            "reply": "14>18"
+          },
+          "9>8": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with E1\u2192D1.",
+            "reply": "4>3"
+          },
+          "9>19j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "E2\u00d7E4 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "23>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with E1\u2192D1.",
+            "reply": "4>3"
+          },
+          "23>24": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with E3\u2192D4.",
+            "reply": "14>18"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0015",
+    "number": 15,
+    "dayLabel": "Mon",
+    "kind": "trap",
+    "difficulty": "easy",
+    "side": "G",
+    "par": 2,
+    "goal": "Trap all 4 tigers in 2 moves",
+    "start": "GTGGGGGGGGGGGGGGTT.GG.GGT|0|1|G",
+    "botPicks": {
+      "greedy": "23>18",
+      "phantom": "13>18",
+      "alphazero": "23>18"
+    },
+    "nodes": {
+      "GTGGGGGGGGGGGGGGTT.GG.GGT|0|1|G": {
+        "moves": {
+          "12>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7C3 to capture a goat!",
+            "reply": "24>12j"
+          },
+          "13>18": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "16>21",
+            "next": "GTGGGGGGGGGGG.GG.TGGGTGGT|0|1|G",
+            "why": "Sharp! D3\u2192D4 shrinks the net \u2014 finish the trap."
+          },
+          "14>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7E3 to capture a goat!",
+            "reply": "24>14j"
+          },
+          "19>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7E4 to capture a goat!",
+            "reply": "17>19j"
+          },
+          "20>21": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192A5.",
+            "reply": "16>20"
+          },
+          "22>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7C5 to capture a goat!",
+            "reply": "24>22j"
+          },
+          "22>21": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7C5 to capture a goat!",
+            "reply": "24>22j"
+          },
+          "23>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with E5\u2192D5.",
+            "reply": "24>23"
+          }
+        }
+      },
+      "GTGGGGGGGGGGG.GG.TGGGTGGT|0|1|G": {
+        "moves": {
+          "8>13": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192B4.",
+            "reply": "17>16"
+          },
+          "10>16": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "A3\u2192B4 seals the last escape \u2014 all four tigers are locked!"
+          },
+          "11>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces B1\u00d7B3 to capture a goat!",
+            "reply": "1>11j"
+          },
+          "12>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7C3 to capture a goat!",
+            "reply": "24>12j"
+          },
+          "12>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Tempting, but the tiger pounces E5\u00d7C3 to capture a goat!",
+            "reply": "24>12j"
+          },
+          "14>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces E5\u00d7E3 to capture a goat!",
+            "reply": "24>14j"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Tempting, but the tiger pounces C4\u00d7A4 to capture a goat!",
+            "reply": "17>15j"
+          },
+          "18>13": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192B4.",
+            "reply": "17>16"
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with B5\u2192A5.",
+            "reply": "21>20"
+          },
+          "22>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Tempting, but the tiger pounces E5\u00d7C5 to capture a goat!",
+            "reply": "24>22j"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0016",
+    "number": 16,
+    "dayLabel": "Tue",
+    "kind": "hold",
+    "difficulty": "medium",
+    "side": "T",
+    "par": 2,
+    "goal": "Hold the draw as Tigers (2 moves)",
+    "start": "...T..G.G.TGGGT.GGG.TGG..|10|0|T",
+    "botPicks": {
+      "greedy": "14>2j",
+      "phantom": "10>5",
+      "alphazero": "14>9"
+    },
+    "nodes": {
+      "...T..G.G.TGGGT.GGG.TGG..|10|0|T": {
+        "moves": {
+          "3>2": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "3>4": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "10>5": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B1.",
+            "reply": "+1"
+          },
+          "10>15": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "10>2j": {
+            "ok": true,
+            "wdl": "D",
+            "reply": "+5",
+            "next": "..TT.G..G..GGGT.GGG.TGG..|9|1|T",
+            "why": "Accurate! A3\u00d7C1 keeps the fortress intact."
+          },
+          "14>9": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E3.",
+            "reply": "+14"
+          },
+          "14>19": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "14>2j": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "20>15": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          }
+        }
+      },
+      "..TT.G..G..GGGT.GGG.TGG..|9|1|T": {
+        "moves": {
+          "2>1": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "2>6": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E1.",
+            "reply": "+4"
+          },
+          "2>7": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E2.",
+            "reply": "+9"
+          },
+          "3>4": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "14>9": {
+            "ok": true,
+            "wdl": "D",
+            "solved": true,
+            "why": "E3\u2192E2 is the only move that holds the draw!"
+          },
+          "14>19": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A1.",
+            "reply": "+0"
+          },
+          "20>15": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E2.",
+            "reply": "+9"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0017",
+    "number": 17,
+    "dayLabel": "Wed",
+    "kind": "trap",
+    "difficulty": "medium",
+    "side": "G",
+    "par": 3,
+    "goal": "Trap all 4 tigers in 3 moves",
+    "start": "GGGGGGG.GGGGGGGG.TTGGTGTG|0|1|G",
+    "botPicks": {
+      "greedy": "12>16",
+      "phantom": "2>7",
+      "alphazero": "12>7"
+    },
+    "nodes": {
+      "GGGGGGG.GGGGGGGG.TTGGTGTG|0|1|G": {
+        "moves": {
+          "2>7": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "17>16",
+            "next": "GG.GGGGGGGGGGGGGT.TGGTGTG|0|1|G",
+            "why": "Sharp! C1\u2192C2 shrinks the net \u2014 finish the trap."
+          },
+          "6>7": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D4\u00d7B2 to capture a goat!",
+            "reply": "18>6j"
+          },
+          "8>7": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D4\u00d7D2 to capture a goat!",
+            "reply": "18>8j"
+          },
+          "10>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7C2 to capture a goat!",
+            "reply": "17>7j"
+          },
+          "11>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7C2 to capture a goat!",
+            "reply": "17>7j"
+          },
+          "12>7": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C3.",
+            "reply": "17>12"
+          },
+          "12>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C3.",
+            "reply": "17>12"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7C2 to capture a goat!",
+            "reply": "17>7j"
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7C2 to capture a goat!",
+            "reply": "17>7j"
+          },
+          "22>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7C2 to capture a goat!",
+            "reply": "17>7j"
+          }
+        }
+      },
+      "GG.GGGGGGGGGGGGGT.TGGTGTG|0|1|G": {
+        "moves": {
+          "1>2": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "16>17",
+            "next": "G.GGGGGGGGGGGGGG.TTGGTGTG|0|1|G",
+            "why": "Sharp! B1\u2192C1 shrinks the net \u2014 finish the trap."
+          },
+          "3>2": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "16>17",
+            "next": "GGG.GGGGGGGGGGGG.TTGGTGTG|0|1|G",
+            "why": "Sharp! D1\u2192C1 shrinks the net \u2014 finish the trap."
+          },
+          "6>2": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces B4\u00d7B2 to capture a goat!",
+            "reply": "16>6j"
+          },
+          "7>2": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192C4.",
+            "reply": "16>17"
+          },
+          "8>2": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D4\u00d7D2 to capture a goat!",
+            "reply": "18>8j"
+          },
+          "12>17": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192C3.",
+            "reply": "16>12"
+          },
+          "22>17": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with B5\u2192C5.",
+            "reply": "21>22"
+          }
+        }
+      },
+      "G.GGGGGGGGGGGGGG.TTGGTGTG|0|1|G": {
+        "moves": {
+          "0>1": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192B4.",
+            "reply": "17>16"
+          },
+          "2>1": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192B4.",
+            "reply": "17>16"
+          },
+          "6>1": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D4\u00d7B2 to capture a goat!",
+            "reply": "18>6j"
+          },
+          "10>16": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "A3\u2192B4 seals the last escape \u2014 all four tigers are locked!"
+          },
+          "11>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces B5\u00d7B3 to capture a goat!",
+            "reply": "21>11j"
+          },
+          "12>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C3.",
+            "reply": "17>12"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7A4 to capture a goat!",
+            "reply": "17>15j"
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with B5\u2192A5.",
+            "reply": "21>20"
+          },
+          "22>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C5.",
+            "reply": "17>22"
+          }
+        }
+      },
+      "GGG.GGGGGGGGGGGG.TTGGTGTG|0|1|G": {
+        "moves": {
+          "2>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192B4.",
+            "reply": "17>16"
+          },
+          "4>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192B4.",
+            "reply": "17>16"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D4\u00d7D2 to capture a goat!",
+            "reply": "18>8j"
+          },
+          "10>16": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "A3\u2192B4 seals the last escape \u2014 all four tigers are locked!"
+          },
+          "11>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces B5\u00d7B3 to capture a goat!",
+            "reply": "21>11j"
+          },
+          "12>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C3.",
+            "reply": "17>12"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7A4 to capture a goat!",
+            "reply": "17>15j"
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with B5\u2192A5.",
+            "reply": "21>20"
+          },
+          "22>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C5.",
+            "reply": "17>22"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0018",
+    "number": 18,
+    "dayLabel": "Thu",
+    "kind": "strike",
+    "difficulty": "medium",
+    "side": "T",
+    "par": 3,
+    "goal": "Win as Tigers in 3 moves",
+    "start": "GG..G..GTGTG..GT..G..GGTG|7|2|T",
+    "botPicks": {
+      "greedy": "10>12j",
+      "phantom": "23>13j",
+      "alphazero": "10>16"
+    },
+    "nodes": {
+      "GG..G..GTGTG..GT..G..GGTG|7|2|T": {
+        "moves": {
+          "8>2": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "8>12": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "8>13": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          },
+          "8>6j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "10>5": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "10>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "10>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "10>12j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "15>20": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with D3.",
+            "reply": "+13"
+          },
+          "23>13j": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "+2",
+            "next": "GGG.G..GTGTG.TGT.....GG.G|6|3|T",
+            "why": "Forcing! D5\u00d7D3 sets up an unstoppable strike."
+          }
+        }
+      },
+      "GGG.G..GTGTG.TGT.....GG.G|6|3|T": {
+        "moves": {
+          "8>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2.",
+            "reply": "+5"
+          },
+          "8>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          },
+          "8>6j": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "+3",
+            "next": "GGGGG.T..GTG.TGT.....GG.G|5|4|T",
+            "why": "Forcing! D2\u00d7B2 sets up an unstoppable strike."
+          },
+          "10>5": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          },
+          "10>6": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          },
+          "10>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          },
+          "10>12j": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          },
+          "13>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          },
+          "13>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          },
+          "15>20": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with D1.",
+            "reply": "+3"
+          }
+        }
+      },
+      "GGGGG.T..GTG.TGT.....GG.G|5|4|T": {
+        "moves": {
+          "6>5": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B2.",
+            "reply": "+6"
+          },
+          "6>7": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2.",
+            "reply": "+5"
+          },
+          "6>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2.",
+            "reply": "+5"
+          },
+          "6>16j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "B2\u00d7B4 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "10>5": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with C2.",
+            "reply": "+7"
+          },
+          "10>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2.",
+            "reply": "+5"
+          },
+          "10>12j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "A3\u00d7C3 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "13>8": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2.",
+            "reply": "+5"
+          },
+          "13>12": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2.",
+            "reply": "+5"
+          },
+          "13>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2.",
+            "reply": "+5"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2.",
+            "reply": "+5"
+          },
+          "15>20": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2.",
+            "reply": "+5"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0019",
+    "number": 19,
+    "dayLabel": "Fri",
+    "kind": "hold",
+    "difficulty": "hard",
+    "side": "T",
+    "par": 2,
+    "goal": "Hold the draw as Tigers (2 moves)",
+    "start": "TGGGGG.G..GGTGGTGGGT..GGG|4|0|T",
+    "botPicks": {
+      "greedy": "19>9j",
+      "phantom": "19>9j",
+      "alphazero": "15>20"
+    },
+    "nodes": {
+      "TGGGGG.G..GGTGGTGGGT..GGG|4|0|T": {
+        "moves": {
+          "0>6": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A5.",
+            "reply": "+20"
+          },
+          "12>6": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D2.",
+            "reply": "+8"
+          },
+          "12>8": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with E2.",
+            "reply": "+9"
+          },
+          "12>20j": {
+            "ok": true,
+            "wdl": "D",
+            "reply": "+16",
+            "next": "TGGGGG.G..GG.GGTGGGTT.GGG|3|1|T",
+            "why": "Accurate! C3\u00d7A5 keeps the fortress intact."
+          },
+          "15>20": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with B2.",
+            "reply": "+6"
+          },
+          "19>9j": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with A5.",
+            "reply": "+20"
+          }
+        }
+      },
+      "TGGGGG.G..GG.GGTGGGTT.GGG|3|1|T": {
+        "moves": {
+          "0>6": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C3.",
+            "reply": "+12"
+          },
+          "19>9j": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with C3.",
+            "reply": "+12"
+          },
+          "20>21": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Drops the draw \u2014 Goats tighten the noose with D2.",
+            "reply": "+8"
+          },
+          "20>12j": {
+            "ok": true,
+            "wdl": "D",
+            "solved": true,
+            "why": "A5\u00d7C3 is the only move that holds the draw!"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0020",
+    "number": 20,
+    "dayLabel": "Sat",
+    "kind": "trap",
+    "difficulty": "hard",
+    "side": "G",
+    "par": 3,
+    "goal": "Trap all 4 tigers in 3 moves",
+    "start": "TGG.GGGGGGGGGGGGTTTG.G.GG|0|2|G",
+    "botPicks": {
+      "greedy": "21>22",
+      "phantom": "21>22",
+      "alphazero": "23>22"
+    },
+    "nodes": {
+      "TGG.GGGGGGGGGGGGTTTG.G.GG|0|2|G": {
+        "moves": {
+          "2>3": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A1\u00d7C1 to capture a goat!",
+            "reply": "0>2j"
+          },
+          "4>3": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C5.",
+            "reply": "17>22"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D2 to capture a goat!",
+            "reply": "16>8j"
+          },
+          "15>20": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C5.",
+            "reply": "17>22"
+          },
+          "21>20": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C5.",
+            "reply": "17>22"
+          },
+          "21>22": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Too loose \u2014 the tiger slips away with B4\u2192A5.",
+            "reply": "16>20"
+          },
+          "23>22": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "18>23",
+            "next": "TGG.GGGGGGGGGGGGTT.G.GGTG|0|2|G",
+            "why": "Sharp! D5\u2192C5 shrinks the net \u2014 finish the trap."
+          }
+        }
+      },
+      "TGG.GGGGGGGGGGGGTT.G.GGTG|0|2|G": {
+        "moves": {
+          "2>3": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A1\u00d7C1 to capture a goat!",
+            "reply": "0>2j"
+          },
+          "4>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192D4.",
+            "reply": "17>18"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "L",
+            "why": "Tempting, but the tiger pounces B4\u00d7D2 to capture a goat!",
+            "reply": "16>8j"
+          },
+          "12>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A1\u00d7C3 to capture a goat!",
+            "reply": "0>12j"
+          },
+          "13>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D5\u00d7D3 to capture a goat!",
+            "reply": "23>13j"
+          },
+          "14>18": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "16>20",
+            "next": "TGG.GGGGGGGGGG.G.TGGTGGTG|0|2|G",
+            "why": "Sharp! E3\u2192D4 shrinks the net \u2014 finish the trap."
+          },
+          "15>20": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192D4.",
+            "reply": "17>18"
+          },
+          "19>18": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7E4 to capture a goat!",
+            "reply": "17>19j"
+          },
+          "21>20": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D5\u00d7B5 to capture a goat!",
+            "reply": "23>21j"
+          },
+          "22>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192C5.",
+            "reply": "17>22"
+          },
+          "24>18": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with D5\u2192E5.",
+            "reply": "23>24"
+          }
+        }
+      },
+      "TGG.GGGGGGGGGG.G.TGGTGGTG|0|2|G": {
+        "moves": {
+          "2>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Tempting, but the tiger pounces A1\u00d7C1 to capture a goat!",
+            "reply": "0>2j"
+          },
+          "4>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with A5\u2192B4.",
+            "reply": "20>16"
+          },
+          "8>3": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with A5\u2192B4.",
+            "reply": "20>16"
+          },
+          "8>14": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with A5\u2192B4.",
+            "reply": "20>16"
+          },
+          "9>14": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with A5\u2192B4.",
+            "reply": "20>16"
+          },
+          "10>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A5\u00d7A3 to capture a goat!",
+            "reply": "20>10j"
+          },
+          "11>16": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "B3\u2192B4 seals the last escape \u2014 all four tigers are locked!"
+          },
+          "12>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces A5\u00d7C3 to capture a goat!",
+            "reply": "20>12j"
+          },
+          "13>14": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces D5\u00d7D3 to capture a goat!",
+            "reply": "23>13j"
+          },
+          "15>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7A4 to capture a goat!",
+            "reply": "17>15j"
+          },
+          "18>14": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Too loose \u2014 the tiger slips away with C4\u2192B4.",
+            "reply": "17>16"
+          },
+          "19>14": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Tempting, but the tiger pounces C4\u00d7E4 to capture a goat!",
+            "reply": "17>19j"
+          },
+          "21>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Tempting, but the tiger pounces D5\u00d7B5 to capture a goat!",
+            "reply": "23>21j"
+          },
+          "22>16": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Tempting, but the tiger pounces A5\u00d7C5 to capture a goat!",
+            "reply": "20>22j"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0021",
+    "number": 21,
+    "dayLabel": "Sun",
+    "kind": "strike",
+    "difficulty": "boss",
+    "side": "T",
+    "par": 3,
+    "goal": "Win as Tigers in 3 moves",
+    "start": ".GTTGGGGGG.GGGGG.GG.TTGGG|0|3|T",
+    "botPicks": {
+      "greedy": "2>0j",
+      "phantom": "2>10j",
+      "alphazero": "20>16"
+    },
+    "nodes": {
+      ".GTTGGGGGG.GGGGG.GG.TTGGG|0|3|T": {
+        "moves": {
+          "2>0j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2\u2192A3.",
+            "reply": "5>10"
+          },
+          "2>10j": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "1>0",
+            "next": "G..TGG.GGGTGGGGG.GG.TTGGG|0|4|T",
+            "why": "Forcing! C1\u00d7A3 sets up an unstoppable strike."
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2\u2192A3.",
+            "reply": "5>10"
+          },
+          "20>10j": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          },
+          "21>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2\u2192A3.",
+            "reply": "5>10"
+          }
+        }
+      },
+      "G..TGG.GGGTGGGGG.GG.TTGGG|0|4|T": {
+        "moves": {
+          "3>2": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with A4\u2192B4.",
+            "reply": "15>16"
+          },
+          "10>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B3\u2192A3.",
+            "reply": "11>10"
+          },
+          "10>16": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with B3\u2192A3.",
+            "reply": "11>10"
+          },
+          "20>16": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "0>1",
+            "next": ".G.TGG.GGGTGGGGGTGG..TGGG|0|4|T",
+            "why": "Forcing! A5\u2192B4 sets up an unstoppable strike."
+          },
+          "21>16": {
+            "ok": true,
+            "wdl": "W",
+            "reply": "0>1",
+            "next": ".G.TGG.GGGTGGGGGTGG.T.GGG|0|4|T",
+            "why": "Forcing! B5\u2192B4 sets up an unstoppable strike."
+          }
+        }
+      },
+      ".G.TGG.GGGTGGGGGTGG..TGGG|0|4|T": {
+        "moves": {
+          "3>2": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          },
+          "10>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2\u2192A3.",
+            "reply": "5>10"
+          },
+          "10>0j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "A3\u00d7A1 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "10>20j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "A3\u00d7A5 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "16>20": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          },
+          "16>6j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "B4\u00d7B2 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "21>20": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          }
+        }
+      },
+      ".G.TGG.GGGTGGGGGTGG.T.GGG|0|4|T": {
+        "moves": {
+          "3>2": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          },
+          "10>6": {
+            "ok": false,
+            "wdl": "D",
+            "why": "Misses the forced win \u2014 Goats seal the board with A2\u2192A3.",
+            "reply": "5>10"
+          },
+          "10>0j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "A3\u00d7A1 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "16>21": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          },
+          "16>6j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "B4\u00d7B2 clinches the 5th capture \u2014 Tigers win!"
+          },
+          "20>21": {
+            "ok": false,
+            "wdl": "W",
+            "why": "Misses the forced win \u2014 Goats seal the board with B1\u2192A1.",
+            "reply": "1>0"
+          }
+        }
+      }
+    }
+  }
+]
