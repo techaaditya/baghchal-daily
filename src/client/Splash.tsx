@@ -15,7 +15,9 @@ export const Splash: React.FC<SplashProps> = ({ onLaunchGame }) => {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/init')
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 6000);
+    fetch('/api/init', { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error('Init failed');
         return r.json();
@@ -25,9 +27,14 @@ export const Splash: React.FC<SplashProps> = ({ onLaunchGame }) => {
       })
       .catch(() => {
         if (active) setLoadFailed(true);
+      })
+      .finally(() => {
+        window.clearTimeout(timer);
       });
     return () => {
       active = false;
+      window.clearTimeout(timer);
+      controller.abort();
     };
   }, []);
 

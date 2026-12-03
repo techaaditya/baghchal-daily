@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { boardEdges, colOf, coordOf, rowOf } from '../../shared/rules';
+import React, { useMemo, useRef } from 'react';
+import { SIZE, boardEdges, colOf, coordOf, indexOf, rowOf } from '../../shared/rules';
 import type { BoardState, HeatmapEntry, Move } from '../../shared/types';
 
 export interface LastMoveVisual {
@@ -42,6 +42,22 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
   onPointClick,
 }) => {
   const edges = useMemo(() => boardEdges(), []);
+  const pointRefs = useRef<Array<SVGGElement | null>>([]);
+
+  const handleArrowKey = (e: React.KeyboardEvent<SVGGElement>, i: number) => {
+    const r = rowOf(i);
+    const c = colOf(i);
+    let nr = r;
+    let nc = c;
+    if (e.key === 'ArrowRight') nc = (c + 1) % SIZE;
+    else if (e.key === 'ArrowLeft') nc = (c - 1 + SIZE) % SIZE;
+    else if (e.key === 'ArrowDown') nr = (r + 1) % SIZE;
+    else if (e.key === 'ArrowUp') nr = (r - 1 + SIZE) % SIZE;
+    else return;
+    e.preventDefault();
+    const target = indexOf(nr, nc);
+    pointRefs.current[target]?.focus();
+  };
 
   const movableSources = useMemo(() => {
     const set = new Set<number>();
@@ -294,10 +310,14 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
         return (
           <g
             key={i}
+            ref={(el) => {
+              pointRefs.current[i] = el;
+            }}
             transform={`translate(${cx}, ${cy})`}
             role={compact ? undefined : 'button'}
             tabIndex={compact ? undefined : 0}
             aria-label={compact ? undefined : label}
+            aria-pressed={compact ? undefined : isSelected}
             onClick={compact ? undefined : () => onPointClick(i)}
             onKeyDown={
               compact
@@ -306,6 +326,8 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       onPointClick(i);
+                    } else if (e.key.startsWith('Arrow')) {
+                      handleArrowKey(e, i);
                     }
                   }
             }

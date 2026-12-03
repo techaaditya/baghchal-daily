@@ -557,23 +557,47 @@ body,
     padding: 5px 10px;
   }
   .goal-text {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
   }
   .board-svg {
-    width: min(88vw, 45dvh, 330px);
-    height: min(88vw, 45dvh, 330px);
+    width: min(86vw, 44dvh, 324px);
+    height: min(86vw, 44dvh, 324px);
   }
   .feedback-pill {
     padding: 6px 10px;
-    font-size: 0.8rem;
-    min-height: 42px;
+    font-size: 0.79rem;
+    min-height: 40px;
   }
   .result-card {
-    padding: 8px 10px;
+    padding: 7px 10px;
     gap: 5px;
   }
   .btn {
     min-height: 34px;
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .archive-cal-grid {
+    gap: 4px;
+  }
+  .archive-day-btn {
+    min-height: 52px;
+    padding: 5px 1px;
+  }
+  .archive-day-num {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-subtle: rgba(42, 31, 23, 0.42);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --border-subtle: rgba(243, 232, 210, 0.42);
+    }
   }
 }

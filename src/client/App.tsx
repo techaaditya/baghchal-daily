@@ -23,6 +23,20 @@ import { BoardSVG, type LastMoveVisual } from './components/BoardSVG';
 import { ResultCard } from './components/ResultCard';
 import './styles/theme.css';
 
+async function fetchWithTimeout(
+  input: string,
+  init?: RequestInit,
+  timeoutMs = 8000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 export const App: React.FC = () => {
   const [puzzle, setPuzzle] = useState<PublicPuzzleMeta | null>(null);
   const [state, setState] = useState<BoardState | null>(null);
@@ -45,6 +59,8 @@ export const App: React.FC = () => {
   const [showRules, setShowRules] = useState(false);
   const [archive, setArchive] = useState<ArchiveEntry[] | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [requestedPuzzleNo, setRequestedPuzzleNo] = useState<number | undefined>(undefined);
+  const [reloadNonce, setReloadNonce] = useState(0);
 
   const replyTimerRef = useRef<number | null>(null);
   const shakeTimerRef = useRef<number | null>(null);
@@ -74,45 +90,81 @@ export const App: React.FC = () => {
 
   useEffect(() => () => clearTimers(), [clearTimers]);
 
-  const loadPuzzle = useCallback(
-    async (puzzleNo?: number) => {
-      clearTimers();
-      setBusy(true);
-      setLoadError(false);
-      setFeedback(null);
-      setSelected(null);
-      setLastMove(null);
-      setMoveStep(1);
-      setHeatmap(null);
-      setShowHeatmap(false);
+  const fetchHeatmap = useCallback(async (puzzleNo: number): Promise<boolean> => {
+    try {
+      const res = await fetchWithTimeout(`/api/heatmap/${puzzleNo}`);
+      if (res.ok) {
+        const hm = (await res.json()) as HeatmapResponse;
+        setHeatmap(hm);
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const url = requestedPuzzleNo
+      ? `/api/init?puzzle=${requestedPuzzleNo}`
+      : '/api/init';
+
+    const run = async () => {
       try {
-        const url = puzzleNo ? `/api/init?puzzle=${puzzleNo}` : '/api/init';
-        const res = await fetch(url);
+        const res = await fetchWithTimeout(url);
         if (!res.ok) throw new Error('Failed to load puzzle');
         const data = (await res.json()) as InitResponse;
+        if (cancelled) return;
+        clearTimers();
         setPuzzle(data.puzzle);
         setState(decodeState(data.puzzle.start));
+        setSelected(null);
+        setLastMove(null);
+        setMoveStep(1);
+        setFeedback(null);
+        setLoadError(false);
         setTries(data.user.state.tries);
         setSolved(data.user.state.solved);
         setStreak(data.user.streak);
         setPostUrl(data.postUrl);
+        setHeatmap(null);
+        setShowHeatmap(false);
+        setBusy(false);
+
+        if (data.user.state.solved) {
+          const hmRes = await fetchWithTimeout(`/api/heatmap/${data.puzzle.number}`).catch(
+            () => null
+          );
+          if (!cancelled && hmRes?.ok) {
+            const hm = (await hmRes.json()) as HeatmapResponse;
+            setHeatmap(hm);
+          }
+        }
       } catch {
+        if (cancelled) return;
         setLoadError(true);
+        setBusy(false);
         setFeedback({
           kind: 'error',
           text: 'Could not reach the board server. Tap Retry.',
           canRetry: true,
         });
-      } finally {
-        setBusy(false);
       }
-    },
-    [clearTimers]
-  );
+    };
 
-  useEffect(() => {
-    void loadPuzzle();
-  }, [loadPuzzle]);
+    void run();
+    return () => {
+      cancelled = true;
+    };
+  }, [requestedPuzzleNo, reloadNonce, clearTimers]);
+
+  const selectPuzzle = useCallback((puzzleNo?: number) => {
+    setBusy(true);
+    setLoadError(false);
+    setRequestedPuzzleNo(puzzleNo);
+    setReloadNonce((n) => n + 1);
+  }, []);
 
   const legal = useMemo(
     () => (state && !solved && !busy && !feedback?.canRetry ? legalMoves(state) : []),
@@ -130,29 +182,12 @@ export const App: React.FC = () => {
     setBusy(false);
   }, [puzzle, clearTimers]);
 
-  const fetchHeatmap = useCallback(async (puzzleNo: number) => {
-    try {
-      const res = await fetch(`/api/heatmap/${puzzleNo}`);
-      if (res.ok) {
-        const hm = (await res.json()) as HeatmapResponse;
-        setHeatmap(hm);
-      }
-    } catch {
-      // Non-fatal: user can retry toggle
-    }
-  }, []);
-
-  useEffect(() => {
-    if (solved && puzzle && !heatmap) {
-      void fetchHeatmap(puzzle.number);
-    }
-  }, [solved, puzzle, heatmap, fetchHeatmap]);
-
   const submitMove = async (moveStr: string, beforeState: BoardState) => {
     if (!puzzle) return;
     const nodeKey = encodeState(beforeState);
     const decoded = decodeMove(moveStr);
     const optimistic = applyMove(beforeState, decoded);
+    const prevLastMove = lastMove;
 
     setBusy(true);
     setSelected(null);
@@ -165,7 +200,7 @@ export const App: React.FC = () => {
     });
 
     try {
-      const res = await fetch('/api/move', {
+      const res = await fetchWithTimeout('/api/move', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ puzzleNo: puzzle.number, nodeKey, move: moveStr }),
@@ -224,7 +259,7 @@ export const App: React.FC = () => {
       }
     } catch {
       setState(beforeState);
-      setLastMove(null);
+      setLastMove(prevLastMove);
       setFeedback({
         kind: 'error',
         text: 'Connection hiccup — your board is safe, try that move again.',
@@ -262,12 +297,34 @@ export const App: React.FC = () => {
     }
   };
 
+  const handleToggleHeatmap = async () => {
+    if (!puzzle) return;
+    if (showHeatmap) {
+      setShowHeatmap(false);
+      return;
+    }
+    if (!heatmap) {
+      const ok = await fetchHeatmap(puzzle.number);
+      if (!ok) {
+        setFeedback({
+          kind: 'error',
+          text: 'Could not load Crowd Heatmap right now. Tap again to retry.',
+          canRetry: false,
+        });
+        return;
+      }
+    }
+    setShowHeatmap(true);
+  };
+
   const openArchive = async () => {
     try {
-      const res = await fetch('/api/archive');
+      const res = await fetchWithTimeout('/api/archive');
       if (res.ok) {
         const d = (await res.json()) as { puzzles: ArchiveEntry[] };
         setArchive(d.puzzles);
+      } else {
+        throw new Error('Archive unavailable');
       }
     } catch {
       setFeedback({
@@ -301,7 +358,7 @@ export const App: React.FC = () => {
           <button
             type="button"
             className="btn btn-primary"
-            onClick={() => void loadPuzzle()}
+            onClick={() => selectPuzzle(requestedPuzzleNo)}
           >
             Retry
           </button>
@@ -337,6 +394,7 @@ export const App: React.FC = () => {
             className="btn btn-icon"
             onClick={() => setShowRules(true)}
             aria-label="How to play"
+            aria-expanded={showRules}
           >
             ?
           </button>
@@ -344,6 +402,7 @@ export const App: React.FC = () => {
             type="button"
             className="btn"
             onClick={() => void openArchive()}
+            aria-expanded={Boolean(archive)}
           >
             Archive
           </button>
@@ -381,7 +440,7 @@ export const App: React.FC = () => {
           streak={streak}
           heatmap={heatmap}
           showingHeatmap={showHeatmap}
-          onToggleHeatmap={() => setShowHeatmap((s) => !s)}
+          onToggleHeatmap={() => void handleToggleHeatmap()}
           onOpenArchive={() => void openArchive()}
           onOpenComments={handleOpenComments}
         />
@@ -493,7 +552,7 @@ export const App: React.FC = () => {
           currentPuzzleNumber={puzzle.number}
           onSelect={(num) => {
             setArchive(null);
-            void loadPuzzle(num);
+            selectPuzzle(num);
           }}
           onClose={() => setArchive(null)}
         />

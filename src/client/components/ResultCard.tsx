@@ -69,7 +69,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
       streak: streak.current,
       beatAlphaZero: alphaBlundered && tries === 1,
     });
-    let ok = false;
+    let ok: boolean;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
@@ -139,6 +139,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
           type="button"
           className="btn btn-indigo"
           onClick={onToggleHeatmap}
+          aria-pressed={showingHeatmap}
           style={{ flex: 1.15 }}
         >
           {showingHeatmap ? 'Hide Heatmap' : 'Crowd Heatmap'}
