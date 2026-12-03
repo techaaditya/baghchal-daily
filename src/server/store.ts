@@ -107,18 +107,19 @@ export async function saveAttemptAndMaybeSolve(opts: {
       redis.hIncrBy(kTriesHist(puzzleNo), bucket, 1),
     ]);
 
-    const consecutive = streak.lastDay === puzzleNo - 1;
-    const current =
-      streak.lastDay === puzzleNo ? streak.current : consecutive ? streak.current + 1 : 1;
-    streak = {
-      current,
-      best: Math.max(streak.best, current),
-      lastDay: Math.max(streak.lastDay, puzzleNo),
-    };
-    await Promise.all([
-      redis.set(kUserStreak(userId), JSON.stringify(streak)),
-      redis.zAdd('lb:streak', { member: username, score: streak.best }),
-    ]);
+    if (puzzleNo > streak.lastDay) {
+      const consecutive = streak.lastDay === puzzleNo - 1;
+      const current = consecutive ? streak.current + 1 : 1;
+      streak = {
+        current,
+        best: Math.max(streak.best, current),
+        lastDay: puzzleNo,
+      };
+      await Promise.all([
+        redis.set(kUserStreak(userId), JSON.stringify(streak)),
+        redis.zAdd('lb:streak', { member: username, score: streak.best }),
+      ]);
+    }
   }
 
   return { state: nextState, streak };

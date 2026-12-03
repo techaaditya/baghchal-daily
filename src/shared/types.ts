@@ -89,6 +89,8 @@ export interface InitResponse {
     streak: StreakState;
   };
   stats: PublicStats;
+  postUrl?: string;
+  todayNumber?: number;
 }
 
 export interface MoveResponse {
