@@ -112,6 +112,7 @@ describe('Bagh Chal TypeScript Rules Engine', () => {
       key: string;
       moves: string[];
       winner: 'T' | 'G' | null;
+      transitions?: Record<string, string>;
     }>;
 
     expect(cases.length).toBeGreaterThanOrEqual(2000);
@@ -121,6 +122,15 @@ describe('Bagh Chal TypeScript Rules Engine', () => {
       const expMoves = [...tc.moves].sort();
       expect(gotMoves, `Move mismatch at ${tc.key}`).toEqual(expMoves);
       expect(winnerOf(state), `Winner mismatch at ${tc.key}`).toBe(tc.winner);
+      if (tc.transitions) {
+        for (const [mvStr, expectedNext] of Object.entries(tc.transitions)) {
+          const nextState = applyMove(state, decodeMove(mvStr));
+          expect(
+            encodeState(nextState),
+            `Transition mismatch at ${tc.key} via ${mvStr}`
+          ).toBe(expectedNext);
+        }
+      }
     }
   });
 
