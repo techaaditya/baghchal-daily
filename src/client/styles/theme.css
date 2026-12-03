@@ -1,0 +1,230 @@
+:root {
+  --bg-paper: #f3e9d2;
+  --bg-card: #fbf6ea;
+  --ink: #2a1f17;
+  --ink-muted: #6b5b4d;
+  --line-ink: #3c2f25;
+  --tiger: #c8412b;
+  --tiger-dark: #942918;
+  --goat-fill: #fbf6ea;
+  --goat-stroke: #2a1f17;
+  --accent-indigo: #2e3a87;
+  --accent-moss: #4f7a4a;
+  --accent-amber: #c9861d;
+  --border-subtle: rgba(42, 31, 23, 0.16);
+  --shadow-soft: 0 8px 24px rgba(42, 31, 23, 0.12);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-paper: #17120e;
+    --bg-card: #221b15;
+    --ink: #efe4cc;
+    --ink-muted: #b4a48d;
+    --line-ink: #d9cbb0;
+    --tiger: #e35d44;
+    --tiger-dark: #ff8b74;
+    --goat-fill: #f6ecd7;
+    --goat-stroke: #17120e;
+    --accent-indigo: #7c8cf5;
+    --accent-moss: #72b36b;
+    --accent-amber: #e5a93c;
+    --border-subtle: rgba(239, 228, 204, 0.16);
+    --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+.app-shell {
+  height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.wordmark-ne {
+  font-family: var(--font-devanagari);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--tiger);
+}
+
+.wordmark-en {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.goal-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.board-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-svg {
+  width: min(92vw, 55dvh, 410px);
+  height: min(92vw, 55dvh, 410px);
+  display: block;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.piece-group {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-shake {
+  animation: shake 260ms ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.legal-pulse {
+  animation: pulseDot 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(0.92); opacity: 0.8; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece-group,
+  .board-shake,
+  .legal-pulse {
+    transition: none;
+    animation: none;
+  }
+}
+
+.feedback-pill {
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+
+.feedback-pill.error {
+  border-color: var(--tiger);
+}
+
+.feedback-pill.success {
+  border-color: var(--accent-moss);
+}
+
+.btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--tiger);
+  border-color: var(--tiger);
+  color: #fffaf2;
+}
+
+.btn-indigo {
+  background: var(--accent-indigo);
+  border-color: var(--accent-indigo);
+  color: #fffaf2;
+}
+
+.btn:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--accent-indigo);
+  outline-offset: 2px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 18, 14, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 40;
+}
+
+.drawer-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 75dvh;
+  overflow-y: auto;
+  background: var(--bg-paper);
+  border-top: 2px solid var(--line-ink);
+  border-radius: 18px 18px 0 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

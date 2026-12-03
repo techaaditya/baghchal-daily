@@ -1,0 +1,88 @@
+[
+  {
+    "id": "BC-0001",
+    "number": 1,
+    "dayLabel": "Mon",
+    "kind": "trap",
+    "difficulty": "easy",
+    "side": "G",
+    "par": 1,
+    "goal": "Place 1 goat to trap all 4 tigers",
+    "start": "TGGGTG.GGGG.G.GGGGGGTGGGT|1|1|G",
+    "botPicks": {
+      "greedy": "+11",
+      "phantom": "+6",
+      "alphazero": "+13"
+    },
+    "nodes": {
+      "TGGGTG.GGGG.G.GGGGGGTGGGT|1|1|G": {
+        "moves": {
+          "+6": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "Seals the final diagonal \u2014 all four tigers are locked!"
+          },
+          "+11": {
+            "ok": false,
+            "wdl": "D",
+            "reply": "0>6",
+            "why": "The top-left tiger slips diagonally into open space."
+          },
+          "+13": {
+            "ok": false,
+            "wdl": "D",
+            "reply": "0>6",
+            "why": "Leaves the top-left tiger's escape diagonal wide open."
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "BC-0002",
+    "number": 2,
+    "dayLabel": "Thu",
+    "kind": "strike",
+    "difficulty": "easy",
+    "side": "T",
+    "par": 1,
+    "goal": "Capture the 5th goat to win immediately",
+    "start": "TGGGTGGG.GGG.GGG...GTGGGT|0|4|T",
+    "botPicks": {
+      "greedy": "0>12j",
+      "phantom": "0>12j",
+      "alphazero": "4>8"
+    },
+    "nodes": {
+      "TGGGTGGG.GGG.GGG...GTGGGT|0|4|T": {
+        "moves": {
+          "0>12j": {
+            "ok": true,
+            "wdl": "W",
+            "solved": true,
+            "why": "Diagonal pounce into the center claims the 5th goat!"
+          },
+          "4>8": {
+            "ok": false,
+            "wdl": "D",
+            "reply": "6>12",
+            "why": "Too slow \u2014 the goat slides into the center to seal the jump."
+          },
+          "20>16": {
+            "ok": false,
+            "wdl": "D",
+            "reply": "6>12",
+            "why": "Gives the goats time to plug the center square."
+          },
+          "24>18": {
+            "ok": false,
+            "wdl": "D",
+            "reply": "6>12",
+            "why": "Lets the goats shut down the diagonal pounce."
+          }
+        }
+      }
+    }
+  }
+]
