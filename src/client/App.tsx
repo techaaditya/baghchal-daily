@@ -18,6 +18,7 @@ import type {
   PublicPuzzleMeta,
   StreakState,
 } from '../shared/types';
+import { ArchiveDrawer } from './components/ArchiveDrawer';
 import { BoardSVG, type LastMoveVisual } from './components/BoardSVG';
 import { ResultCard } from './components/ResultCard';
 import './styles/theme.css';
@@ -58,6 +59,18 @@ export const App: React.FC = () => {
       shakeTimerRef.current = null;
     }
   }, []);
+
+  useEffect(() => {
+    if (!showRules && !archive) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowRules(false);
+        setArchive(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showRules, archive]);
 
   useEffect(() => () => clearTimers(), [clearTimers]);
 
@@ -475,67 +488,15 @@ export const App: React.FC = () => {
       )}
 
       {archive && (
-        <div
-          className="drawer-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Weekly Puzzle Archive"
-          onClick={() => setArchive(null)}
-        >
-          <div className="drawer-sheet" onClick={(e) => e.stopPropagation()}>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-            >
-              <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem' }}>
-                Weekly Puzzle Archive
-              </strong>
-              <button
-                type="button"
-                className="btn"
-                onClick={() => setArchive(null)}
-              >
-                Close
-              </button>
-            </div>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
-                gap: 8,
-              }}
-            >
-              {archive.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="btn"
-                  style={{
-                    height: 'auto',
-                    padding: '10px',
-                    flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    borderColor: item.solved ? 'var(--accent-moss)' : undefined,
-                  }}
-                  onClick={() => {
-                    setArchive(null);
-                    void loadPuzzle(item.number);
-                  }}
-                >
-                  <div>
-                    #{item.number} · {item.dayLabel}
-                  </div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-                    {KIND_LABEL[item.kind]} {item.solved ? '✓' : ''}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+        <ArchiveDrawer
+          puzzles={archive}
+          currentPuzzleNumber={puzzle.number}
+          onSelect={(num) => {
+            setArchive(null);
+            void loadPuzzle(num);
+          }}
+          onClose={() => setArchive(null)}
+        />
       )}
     </main>
   );

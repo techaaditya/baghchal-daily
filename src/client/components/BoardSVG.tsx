@@ -64,36 +64,58 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
     return set;
   }, [legal, selectedIndex, state.turn, state.hand]);
 
-  const heatmapByTarget = useMemo(() => {
-    if (!heatmap) return new Map<number, HeatmapEntry>();
-    const map = new Map<number, HeatmapEntry>();
-    for (const entry of heatmap) {
-      const target = entry.move.startsWith('+')
-        ? Number(entry.move.slice(1))
-        : Number(entry.move.replace('j', '').split('>')[1]);
-      if (!Number.isNaN(target) && !map.has(target)) {
-        map.set(target, entry);
-      }
-    }
-    return map;
-  }, [heatmap]);
-
-  const heatmapArrows = useMemo(() => {
+  const heatmapVisuals = useMemo(() => {
     if (!heatmap) return [];
-    const seen = new Set<string>();
-    const arrows: Array<{ from: number; to: number; isOptimal: boolean }> = [];
-    for (const entry of heatmap.slice(0, 6)) {
-      if (entry.move.startsWith('+')) continue;
-      const [fromStr, toStr] = entry.move.replace('j', '').split('>');
-      const from = Number(fromStr);
-      const to = Number(toStr);
-      const key = `${from}-${to}`;
-      if (!Number.isNaN(from) && !Number.isNaN(to) && !seen.has(key)) {
-        seen.add(key);
-        arrows.push({ from, to, isOptimal: entry.isOptimal });
+    const visible = heatmap
+      .filter((e) => e.isOptimal || e.pct > 0 || e.bots.length > 0)
+      .slice(0, 6);
+
+    const parsed = visible
+      .map((entry) => {
+        if (entry.move.startsWith('+')) {
+          const to = Number(entry.move.slice(1));
+          return { entry, from: null as number | null, to };
+        }
+        const [fromStr, toStr] = entry.move.replace('j', '').split('>');
+        return { entry, from: Number(fromStr), to: Number(toStr) };
+      })
+      .filter((p) => !Number.isNaN(p.to) && (p.from === null || !Number.isNaN(p.from)));
+
+    const toCounts = new Map<number, number>();
+    const fromCounts = new Map<number, number>();
+    for (const p of parsed) {
+      toCounts.set(p.to, (toCounts.get(p.to) ?? 0) + 1);
+      if (p.from !== null) {
+        fromCounts.set(p.from, (fromCounts.get(p.from) ?? 0) + 1);
       }
     }
-    return arrows;
+
+    const usedCoords = new Set<string>();
+    return parsed.map((p) => {
+      let bx = ptX(p.to);
+      let by = ptY(p.to);
+
+      if (p.from !== null) {
+        const toCollides = (toCounts.get(p.to) ?? 0) > 1;
+        const fromCollides = (fromCounts.get(p.from) ?? 0) > 1;
+        if (toCollides && !fromCollides) {
+          bx = ptX(p.from);
+          by = ptY(p.from);
+        } else if (toCollides && fromCollides) {
+          bx = (ptX(p.from) + ptX(p.to)) / 2;
+          by = (ptY(p.from) + ptY(p.to)) / 2;
+        }
+      }
+
+      const key = `${Math.round(bx)},${Math.round(by)}`;
+      if (usedCoords.has(key) && p.from !== null) {
+        bx = (ptX(p.from) + ptX(p.to)) / 2;
+        by = (ptY(p.from) + ptY(p.to)) / 2;
+      }
+      usedCoords.add(`${Math.round(bx)},${Math.round(by)}`);
+
+      return { ...p, bx, by };
+    });
   }, [heatmap]);
 
   return (
@@ -118,6 +140,28 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
             strokeWidth="1"
           />
         </pattern>
+        <marker
+          id="arrow-opt"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-moss)" />
+        </marker>
+        <marker
+          id="arrow-trap"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tiger)" />
+        </marker>
       </defs>
 
       {/* Lokta parchment frame */}
@@ -206,22 +250,26 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
         />
       )}
 
-      {/* Heatmap move-origin trails */}
+      {/* Heatmap directional arrows (drawn cleanly over edges) */}
       {heatmap &&
-        heatmapArrows.map((a) => (
-          <line
-            key={`hm-${a.from}-${a.to}`}
-            x1={ptX(a.from)}
-            y1={ptY(a.from)}
-            x2={ptX(a.to)}
-            y2={ptY(a.to)}
-            stroke={a.isOptimal ? 'var(--accent-moss)' : 'var(--tiger)'}
-            strokeWidth={a.isOptimal ? 5 : 3.5}
-            strokeLinecap="round"
-            strokeOpacity={a.isOptimal ? 0.65 : 0.38}
-            strokeDasharray={a.isOptimal ? undefined : '5 5'}
-          />
-        ))}
+        heatmapVisuals.map(
+          (v) =>
+            v.from !== null && (
+              <line
+                key={`hm-arrow-${v.entry.move}`}
+                x1={ptX(v.from)}
+                y1={ptY(v.from)}
+                x2={ptX(v.to)}
+                y2={ptY(v.to)}
+                stroke={v.entry.isOptimal ? 'var(--accent-moss)' : 'var(--tiger)'}
+                strokeWidth={v.entry.isOptimal ? 4.5 : 3.5}
+                strokeLinecap="round"
+                strokeOpacity={v.entry.isOptimal ? 0.8 : 0.65}
+                strokeDasharray={v.entry.isOptimal ? undefined : '6 4'}
+                markerEnd={v.entry.isOptimal ? 'url(#arrow-opt)' : 'url(#arrow-trap)'}
+              />
+            )
+        )}
 
       {/* 25 board intersections and pieces */}
       {state.cells.map((cell, i) => {
@@ -232,7 +280,6 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
         const isMovable = !heatmap && selectedIndex === null && movableSources.has(i);
         const isLastTo = !heatmap && lastMove && lastMove.to === i;
         const isLastFrom = !heatmap && lastMove && lastMove.from === i;
-        const heat = heatmapByTarget.get(i);
         const coord = coordOf(i);
         const pieceDesc = cell === 'T' ? 'Tiger' : cell === 'G' ? 'Goat' : 'Empty';
         const actionHint = isLegalTarget
@@ -362,57 +409,69 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
               </g>
             )}
 
-            {/* Crowd Heatmap + Bot Blunder Pin overlay */}
-            {heat && (
-              <g>
-                <circle
-                  r={22}
-                  fill={heat.isOptimal ? 'var(--accent-moss)' : 'var(--tiger)'}
-                  fillOpacity={Math.max(0.28, Math.min(0.82, heat.pct / 100 + 0.25))}
-                  stroke={heat.isOptimal ? 'var(--accent-moss)' : 'var(--tiger)'}
-                  strokeWidth={2.6}
-                />
-                <text
-                  y={4}
-                  textAnchor="middle"
-                  fontSize="11.5"
-                  fontWeight="800"
-                  fill="#ffffff"
-                >
-                  {heat.pct > 0 ? `${heat.pct}%` : heat.isOptimal ? '✓' : 'AI'}
-                </text>
-                {heat.bots.length > 0 && (
-                  <g transform={`translate(0, ${rowOf(i) === 0 ? 27 : -25})`}>
-                    <rect
-                      x={heat.bots.length > 1 ? -34 : -28}
-                      y={-9}
-                      width={heat.bots.length > 1 ? 68 : 56}
-                      height={16}
-                      rx={8}
-                      fill="var(--ink)"
-                      stroke="var(--bg-paper)"
-                      strokeWidth={1.2}
-                    />
-                    <text
-                      y={2}
-                      textAnchor="middle"
-                      fontSize="8.5"
-                      fontWeight="700"
-                      fill="var(--bg-paper)"
-                    >
-                      {heat.bots.length === 3
-                        ? 'All 3 AI'
-                        : heat.bots.length === 2
-                        ? `${heat.bots[0].slice(0, 2)}+${heat.bots[1].slice(0, 2)}`
-                        : heat.bots[0]}
-                    </text>
-                  </g>
-                )}
-              </g>
-            )}
           </g>
         );
       })}
+
+      {/* Collision-free Crowd Heatmap + Bot Blunder Pin layer (rendered above pieces) */}
+      {heatmap &&
+        heatmapVisuals.map((v) => {
+          const { entry, bx, by } = v;
+          const placeBelow = by < PAD + STEP * 0.7;
+          const botLabel =
+            entry.bots.length === 3
+              ? 'All 3 AI'
+              : entry.bots.length === 2
+              ? `${entry.bots[0].slice(0, 2)}+${entry.bots[1].slice(0, 2)}`
+              : entry.bots[0] ?? '';
+          return (
+            <g
+              key={`hm-pin-${entry.move}`}
+              transform={`translate(${bx}, ${by})`}
+              style={{ pointerEvents: 'none' }}
+            >
+              <circle
+                r={20}
+                fill={entry.isOptimal ? 'var(--accent-moss)' : 'var(--tiger)'}
+                fillOpacity={Math.max(0.72, Math.min(0.94, entry.pct / 100 + 0.52))}
+                stroke="#fffaf2"
+                strokeWidth={2.2}
+              />
+              <text
+                y={4}
+                textAnchor="middle"
+                fontSize="11.5"
+                fontWeight="800"
+                fill="#ffffff"
+              >
+                {entry.pct > 0 ? `${entry.pct}%` : entry.isOptimal ? '✓' : 'AI'}
+              </text>
+              {entry.bots.length > 0 && (
+                <g transform={`translate(0, ${placeBelow ? 25 : -24})`}>
+                  <rect
+                    x={entry.bots.length > 1 ? -33 : -29}
+                    y={-9}
+                    width={entry.bots.length > 1 ? 66 : 58}
+                    height={16}
+                    rx={8}
+                    fill="var(--ink)"
+                    stroke="var(--bg-paper)"
+                    strokeWidth={1.2}
+                  />
+                  <text
+                    y={2.5}
+                    textAnchor="middle"
+                    fontSize="8.5"
+                    fontWeight="700"
+                    fill="var(--bg-paper)"
+                  >
+                    {botLabel}
+                  </text>
+                </g>
+              )}
+            </g>
+          );
+        })}
     </svg>
   );
 };

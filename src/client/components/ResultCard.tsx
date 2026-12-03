@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { formatMoveHuman } from '../../shared/rules';
 import { buildShareText } from '../../shared/share';
 import type {
   HeatmapResponse,
@@ -17,6 +18,22 @@ interface ResultCardProps {
   onOpenComments?: () => void;
 }
 
+function copyFallback(text: string): boolean {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export const ResultCard: React.FC<ResultCardProps> = ({
   puzzle,
   tries,
@@ -27,7 +44,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
   onOpenArchive,
   onOpenComments,
 }) => {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
 
   const alphaBlundered = Boolean(
     heatmap?.entries.some((e) => !e.isOptimal && e.bots.includes('AlphaZero'))
@@ -36,6 +53,12 @@ export const ResultCard: React.FC<ResultCardProps> = ({
   const topTrap = heatmap?.entries.find(
     (e) => !e.isOptimal && (e.pct > 0 || e.bots.length > 0)
   );
+
+  const legendEntries = heatmap
+    ? heatmap.entries
+        .filter((e) => e.isOptimal || e.pct > 0 || e.bots.length > 0)
+        .slice(0, 3)
+    : [];
 
   const handleCopy = async () => {
     const text = buildShareText({
@@ -46,68 +69,114 @@ export const ResultCard: React.FC<ResultCardProps> = ({
       streak: streak.current,
       beatAlphaZero: alphaBlundered && tries === 1,
     });
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } else {
+        ok = copyFallback(text);
+      }
     } catch {
-      setCopied(false);
+      ok = copyFallback(text);
     }
+    setCopied(ok ? 'copied' : 'failed');
+    window.setTimeout(() => setCopied('idle'), 1900);
   };
 
   return (
-    <div
-      style={{
-        background: 'var(--bg-card)',
-        border: '1.5px solid var(--accent-moss)',
-        borderRadius: 14,
-        padding: '12px 14px',
-        boxShadow: 'var(--shadow-soft)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 8,
-      }}
-    >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <strong style={{ fontSize: '0.98rem', color: 'var(--accent-moss)' }}>
-          Solved in {tries} {tries === 1 ? 'try' : 'tries'}
-        </strong>
-        <span style={{ fontSize: '0.88rem', fontWeight: 700 }}>
-          Streak: {streak.current} (Best {streak.best})
+    <section className="result-card" aria-label="Puzzle solved summary">
+      <div className="result-header">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+          <strong style={{ fontSize: '0.94rem', color: 'var(--accent-moss)' }}>
+            Solved in {tries} {tries === 1 ? 'try' : 'tries'}
+          </strong>
+          {alphaBlundered && tries === 1 && (
+            <span className="meta-pill kind-trap" style={{ fontSize: '0.7rem' }}>
+              Outsmarted AlphaZero
+            </span>
+          )}
+        </div>
+        <span style={{ fontSize: '0.82rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
+          🔥 {streak.current} (Best {streak.best})
         </span>
       </div>
 
-      {topTrap && (
-        <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
-          {topTrap.pct > 0 ? `${topTrap.pct}% of Redditors` : 'Our AI'}
-          {topTrap.bots.length > 0 && topTrap.pct > 0
-            ? ` — plus ${topTrap.bots.join(' & ')} —`
-            : topTrap.bots.length > 0
-            ? ` (${topTrap.bots.join(' & ')})`
-            : ''}{' '}
-          fell for the top trap on move 1.
+      {showingHeatmap && legendEntries.length > 0 ? (
+        <div className="heatmap-legend" aria-label="Move distribution legend">
+          {legendEntries.map((entry) => (
+            <span
+              key={entry.move}
+              className={`legend-chip ${entry.isOptimal ? 'is-opt' : 'is-trap'}`}
+            >
+              <span>{entry.isOptimal ? '✓' : '✕'}</span>
+              <span>{formatMoveHuman(entry.move)}</span>
+              {entry.pct > 0 && <span>{entry.pct}%</span>}
+              {entry.bots.length > 0 && (
+                <span className="legend-bot">
+                  {entry.bots.length === 3 ? 'All 3 AI' : entry.bots.join('+')}
+                </span>
+              )}
+            </span>
+          ))}
         </div>
+      ) : (
+        topTrap && (
+          <div style={{ fontSize: '0.79rem', color: 'var(--ink-muted)', lineHeight: 1.3 }}>
+            {topTrap.pct > 0 ? `${topTrap.pct}% of Redditors` : ''}
+            {topTrap.pct > 0 && topTrap.bots.length > 0
+              ? ` — plus ${topTrap.bots.join(', ')} —`
+              : topTrap.bots.length > 0
+              ? `${topTrap.bots.join(', ')}`
+              : ''}{' '}
+            fell for <strong>{formatMoveHuman(topTrap.move)}</strong> on move 1.
+          </div>
+        )
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-        <button className="btn btn-indigo" onClick={onToggleHeatmap} style={{ flex: 1 }}>
+      <div style={{ display: 'flex', gap: 6 }}>
+        <button
+          type="button"
+          className="btn btn-indigo"
+          onClick={onToggleHeatmap}
+          style={{ flex: 1.15 }}
+        >
           {showingHeatmap ? 'Hide Heatmap' : 'Crowd Heatmap'}
         </button>
-        <button className="btn btn-primary" onClick={handleCopy} style={{ flex: 1 }}>
-          {copied ? 'Copied!' : 'Copy Result'}
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => void handleCopy()}
+          style={{ flex: 1 }}
+        >
+          {copied === 'copied'
+            ? 'Copied!'
+            : copied === 'failed'
+            ? 'Copy Failed'
+            : 'Copy Result'}
         </button>
       </div>
 
       <div style={{ display: 'flex', gap: 6 }}>
         {onOpenComments && (
-          <button className="btn" onClick={onOpenComments} style={{ flex: 1 }}>
+          <button
+            type="button"
+            className="btn"
+            onClick={onOpenComments}
+            style={{ flex: 1 }}
+          >
             Discuss Thread
           </button>
         )}
-        <button className="btn" onClick={onOpenArchive} style={{ flex: 1 }}>
-          Play Archive
+        <button
+          type="button"
+          className="btn"
+          onClick={onOpenArchive}
+          style={{ flex: 1 }}
+        >
+          Archive (21)
         </button>
       </div>
-    </div>
+    </section>
   );
 };
