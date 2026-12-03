@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { navigateTo } from '@devvit/web/client';
 import { KIND_LABEL } from '../shared/day';
 import {
   applyMove,
@@ -17,7 +18,7 @@ import type {
   PublicPuzzleMeta,
   StreakState,
 } from '../shared/types';
-import { BoardSVG } from './components/BoardSVG';
+import { BoardSVG, type LastMoveVisual } from './components/BoardSVG';
 import { ResultCard } from './components/ResultCard';
 import './styles/theme.css';
 
@@ -25,61 +26,106 @@ export const App: React.FC = () => {
   const [puzzle, setPuzzle] = useState<PublicPuzzleMeta | null>(null);
   const [state, setState] = useState<BoardState | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
-  const [lastMove, setLastMove] = useState<{ from: number | null; to: number } | null>(null);
+  const [lastMove, setLastMove] = useState<LastMoveVisual | null>(null);
+  const [moveStep, setMoveStep] = useState(1);
   const [busy, setBusy] = useState(false);
   const [shaking, setShaking] = useState(false);
-  const [feedback, setFeedback] = useState<{ kind: 'error' | 'info' | 'success'; text: string } | null>(null);
+  const [feedback, setFeedback] = useState<{
+    kind: 'error' | 'info' | 'success';
+    text: string;
+    canRetry?: boolean;
+  } | null>(null);
   const [tries, setTries] = useState(0);
   const [solved, setSolved] = useState(false);
   const [streak, setStreak] = useState<StreakState>({ current: 0, best: 0, lastDay: 0 });
+  const [postUrl, setPostUrl] = useState<string | undefined>(undefined);
   const [heatmap, setHeatmap] = useState<HeatmapResponse | null>(null);
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [showRules, setShowRules] = useState(false);
   const [archive, setArchive] = useState<ArchiveEntry[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
 
-  const loadPuzzle = useCallback(async (puzzleNo?: number) => {
-    setBusy(true);
-    setFeedback(null);
-    setSelected(null);
-    setLastMove(null);
-    setHeatmap(null);
-    setShowHeatmap(false);
-    try {
-      const url = puzzleNo ? `/api/init?puzzle=${puzzleNo}` : '/api/init';
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('Failed to load puzzle');
-      const data = (await res.json()) as InitResponse;
-      setPuzzle(data.puzzle);
-      setState(decodeState(data.puzzle.start));
-      setTries(data.user.state.tries);
-      setSolved(data.user.state.solved);
-      setStreak(data.user.streak);
-    } catch {
-      setFeedback({ kind: 'error', text: 'Could not load puzzle. Tap Retry.' });
-    } finally {
-      setBusy(false);
+  const replyTimerRef = useRef<number | null>(null);
+  const shakeTimerRef = useRef<number | null>(null);
+
+  const clearTimers = useCallback(() => {
+    if (replyTimerRef.current !== null) {
+      window.clearTimeout(replyTimerRef.current);
+      replyTimerRef.current = null;
+    }
+    if (shakeTimerRef.current !== null) {
+      window.clearTimeout(shakeTimerRef.current);
+      shakeTimerRef.current = null;
     }
   }, []);
+
+  useEffect(() => () => clearTimers(), [clearTimers]);
+
+  const loadPuzzle = useCallback(
+    async (puzzleNo?: number) => {
+      clearTimers();
+      setBusy(true);
+      setLoadError(false);
+      setFeedback(null);
+      setSelected(null);
+      setLastMove(null);
+      setMoveStep(1);
+      setHeatmap(null);
+      setShowHeatmap(false);
+      try {
+        const url = puzzleNo ? `/api/init?puzzle=${puzzleNo}` : '/api/init';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Failed to load puzzle');
+        const data = (await res.json()) as InitResponse;
+        setPuzzle(data.puzzle);
+        setState(decodeState(data.puzzle.start));
+        setTries(data.user.state.tries);
+        setSolved(data.user.state.solved);
+        setStreak(data.user.streak);
+        setPostUrl(data.postUrl);
+      } catch {
+        setLoadError(true);
+        setFeedback({
+          kind: 'error',
+          text: 'Could not reach the board server. Tap Retry.',
+          canRetry: true,
+        });
+      } finally {
+        setBusy(false);
+      }
+    },
+    [clearTimers]
+  );
 
   useEffect(() => {
     void loadPuzzle();
   }, [loadPuzzle]);
 
-  const legal = useMemo(() => (state && !solved && !busy ? legalMoves(state) : []), [state, solved, busy]);
+  const legal = useMemo(
+    () => (state && !solved && !busy && !feedback?.canRetry ? legalMoves(state) : []),
+    [state, solved, busy, feedback?.canRetry]
+  );
 
-  const resetToStart = () => {
+  const resetToStart = useCallback(() => {
     if (!puzzle) return;
+    clearTimers();
     setState(decodeState(puzzle.start));
     setSelected(null);
     setLastMove(null);
+    setMoveStep(1);
     setFeedback(null);
-  };
+    setBusy(false);
+  }, [puzzle, clearTimers]);
 
   const fetchHeatmap = useCallback(async (puzzleNo: number) => {
-    const res = await fetch(`/api/heatmap/${puzzleNo}`);
-    if (res.ok) {
-      const hm = (await res.json()) as HeatmapResponse;
-      setHeatmap(hm);
+    try {
+      const res = await fetch(`/api/heatmap/${puzzleNo}`);
+      if (res.ok) {
+        const hm = (await res.json()) as HeatmapResponse;
+        setHeatmap(hm);
+      }
+    } catch {
+      // Non-fatal: user can retry toggle
     }
   }, []);
 
@@ -98,7 +144,12 @@ export const App: React.FC = () => {
     setBusy(true);
     setSelected(null);
     setState(optimistic);
-    setLastMove({ from: decoded.from, to: decoded.to });
+    setLastMove({
+      from: decoded.from,
+      to: decoded.to,
+      isCapture: decoded.over !== undefined,
+      isOpponent: false,
+    });
 
     try {
       const res = await fetch('/api/move', {
@@ -121,36 +172,61 @@ export const App: React.FC = () => {
 
       if (verdict.reply) {
         const replyMove = decodeMove(verdict.reply);
-        setTimeout(() => {
+        replyTimerRef.current = window.setTimeout(() => {
           const afterReply = applyMove(optimistic, replyMove);
           setState(afterReply);
-          setLastMove({ from: replyMove.from, to: replyMove.to });
+          setLastMove({
+            from: replyMove.from,
+            to: replyMove.to,
+            isCapture: replyMove.over !== undefined,
+            isOpponent: true,
+          });
           if (replyMove.over !== undefined) {
             setShaking(true);
-            setTimeout(() => setShaking(false), 300);
+            shakeTimerRef.current = window.setTimeout(() => setShaking(false), 300);
           }
-          setFeedback({
-            kind: verdict.ok ? 'info' : 'error',
-            text: verdict.why ?? (verdict.ok ? 'Good move — keep going!' : 'Refuted — try again.'),
-          });
+          if (verdict.ok) {
+            setMoveStep((s) => Math.min(puzzle.par, s + 1));
+            setFeedback({
+              kind: 'info',
+              text: verdict.why ?? 'Sharp move — finish the line!',
+              canRetry: false,
+            });
+          } else {
+            setFeedback({
+              kind: 'error',
+              text: verdict.why ?? 'Refuted — try another move.',
+              canRetry: true,
+            });
+          }
           setBusy(false);
         }, 350);
       } else {
         setFeedback({
           kind: verdict.ok ? 'info' : 'error',
           text: verdict.why ?? 'Try another move.',
+          canRetry: !verdict.ok,
         });
         setBusy(false);
       }
     } catch {
       setState(beforeState);
-      setFeedback({ kind: 'error', text: 'Connection hiccup — your board is safe, try again.' });
+      setLastMove(null);
+      setFeedback({
+        kind: 'error',
+        text: 'Connection hiccup — your board is safe, try that move again.',
+        canRetry: false,
+      });
       setBusy(false);
     }
   };
 
   const handlePointClick = (index: number) => {
     if (!state || busy || solved || showHeatmap) return;
+    if (feedback?.canRetry) {
+      resetToStart();
+      return;
+    }
 
     if (state.turn === 'G' && state.hand > 0) {
       const m = legal.find((lm) => lm.from === null && lm.to === index);
@@ -174,17 +250,49 @@ export const App: React.FC = () => {
   };
 
   const openArchive = async () => {
-    const res = await fetch('/api/archive');
-    if (res.ok) {
-      const d = (await res.json()) as { puzzles: ArchiveEntry[] };
-      setArchive(d.puzzles);
+    try {
+      const res = await fetch('/api/archive');
+      if (res.ok) {
+        const d = (await res.json()) as { puzzles: ArchiveEntry[] };
+        setArchive(d.puzzles);
+      }
+    } catch {
+      setFeedback({
+        kind: 'error',
+        text: 'Could not load archive right now. Please try again.',
+        canRetry: false,
+      });
     }
   };
 
+  const handleOpenComments = postUrl
+    ? () => {
+        void navigateTo(postUrl);
+      }
+    : undefined;
+
   if (!puzzle || !state) {
     return (
-      <main className="app-shell" style={{ justifyContent: 'center', alignItems: 'center' }}>
-        <div>Loading Bagh Chal Daily…</div>
+      <main
+        className="app-shell"
+        style={{ justifyContent: 'center', alignItems: 'center', gap: 12 }}
+      >
+        <div className="wordmark">
+          <span className="wordmark-ne">बाघचाल</span>
+          <span className="wordmark-en">Bagh Chal Daily</span>
+        </div>
+        <div style={{ fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
+          {loadError ? 'Could not load today’s puzzle.' : 'Setting the board…'}
+        </div>
+        {loadError && (
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => void loadPuzzle()}
+          >
+            Retry
+          </button>
+        )}
       </main>
     );
   }
@@ -196,19 +304,49 @@ export const App: React.FC = () => {
       <header className="top-bar">
         <div className="wordmark">
           <span className="wordmark-ne">बाघचाल</span>
-          <span className="wordmark-en">#{puzzle.number} · {KIND_LABEL[puzzle.kind]}</span>
+          <span className="wordmark-en">
+            #{puzzle.number} · {KIND_LABEL[puzzle.kind]}
+          </span>
         </div>
         <div style={{ display: 'flex', gap: 6 }}>
-          <button className="btn" onClick={() => setShowRules(true)} aria-label="How to play">
+          {!solved && moveStep > 1 && (
+            <button
+              type="button"
+              className="btn"
+              onClick={resetToStart}
+              aria-label="Restart puzzle"
+            >
+              Reset
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn btn-icon"
+            onClick={() => setShowRules(true)}
+            aria-label="How to play"
+          >
             ?
           </button>
-          <button className="btn" onClick={() => void openArchive()}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => void openArchive()}
+          >
             Archive
           </button>
         </div>
       </header>
 
-      <div className="goal-banner">{puzzle.goal}</div>
+      <div className="goal-banner">
+        <span className="goal-text">{puzzle.goal}</span>
+        <span className="step-badge">
+          {solved
+            ? 'Solved ✓'
+            : puzzle.par > 1
+            ? `Move ${moveStep}/${puzzle.par}`
+            : puzzle.dayLabel}
+        </span>
+      </div>
 
       <section className="board-stage">
         <BoardSVG
@@ -217,6 +355,7 @@ export const App: React.FC = () => {
           selectedIndex={selected}
           lastMove={showHeatmap ? null : lastMove}
           shaking={shaking}
+          solvedGlow={solved && puzzle.kind === 'trap'}
           heatmap={showHeatmap ? heatmap?.entries ?? null : null}
           onPointClick={handlePointClick}
         />
@@ -231,39 +370,104 @@ export const App: React.FC = () => {
           showingHeatmap={showHeatmap}
           onToggleHeatmap={() => setShowHeatmap((s) => !s)}
           onOpenArchive={() => void openArchive()}
+          onOpenComments={handleOpenComments}
         />
       ) : feedback ? (
-        <div className={`feedback-pill ${feedback.kind === 'error' ? 'error' : ''}`}>
+        <div
+          className={`feedback-pill ${feedback.kind}`}
+          role="status"
+          aria-live="polite"
+        >
           <span>{feedback.text}</span>
-          {feedback.kind === 'error' && (
-            <button className="btn btn-primary" onClick={resetToStart}>
+          {feedback.canRetry && (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={resetToStart}
+            >
               Try again
             </button>
           )}
         </div>
       ) : (
-        <div className="feedback-pill">
+        <div className="feedback-pill" role="status" aria-live="polite">
           <span>
             {state.turn === 'G'
               ? state.hand > 0
                 ? `Goats to place (${state.hand} in hand)`
-                : 'Goats to move'
-              : `Tigers to move (${state.captured}/5 captured)`}
+                : 'Tap a Goat, then a glowing point'
+              : `Tap a Tiger to move (${state.captured}/5 captured)`}
           </span>
-          <span style={{ fontWeight: 700 }}>Tries: {tries}</span>
+          <span style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
+            Tries: {tries}
+          </span>
         </div>
       )}
 
       {showRules && (
-        <div className="drawer-backdrop" onClick={() => setShowRules(false)}>
+        <div
+          className="drawer-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="How to Play Bagh Chal"
+          onClick={() => setShowRules(false)}
+        >
           <div className="drawer-sheet" onClick={(e) => e.stopPropagation()}>
-            <strong>How to Play Bagh Chal</strong>
-            <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.9rem', lineHeight: 1.45 }}>
-              <li>Follow the printed ink lines (diagonals only exist where lines are drawn).</li>
-              <li><strong>Goats</strong> place until all 20 are on the board, then slide 1 step. Goats win by trapping all 4 tigers.</li>
-              <li><strong>Tigers</strong> slide 1 step or jump over an adjacent goat in a straight line to capture it. 5 captures win.</li>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem' }}>
+                How to Play Bagh Chal
+              </strong>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setShowRules(false)}
+              >
+                Close
+              </button>
+            </div>
+            <ul className="rules-list">
+              <li className="rules-item">
+                <svg className="rules-glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+                  <line x1="-16" y1="-16" x2="16" y2="16" stroke="var(--line-ink)" strokeWidth="2.5" />
+                  <line x1="16" y1="-16" x2="-16" y2="16" stroke="var(--line-ink)" strokeWidth="2.5" />
+                  <line x1="-16" y1="0" x2="16" y2="0" stroke="var(--line-ink)" strokeWidth="2.5" />
+                  <circle r="4.5" fill="var(--accent-indigo)" />
+                </svg>
+                <span>
+                  <strong>Follow the printed lines.</strong> Pieces only move along drawn ink lines (diagonals exist only where printed).
+                </span>
+              </li>
+              <li className="rules-item">
+                <svg className="rules-glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+                  <path d="M -6 -10 Q -10 -16 -12 -18 M 6 -10 Q 10 -16 12 -18" fill="none" stroke="var(--ink)" strokeWidth="2.4" strokeLinecap="round" />
+                  <circle r="12" fill="var(--goat-fill)" stroke="var(--goat-stroke)" strokeWidth="2.4" />
+                </svg>
+                <span>
+                  <strong>Goats</strong> place until all 20 are on the board, then slide 1 step. Goats win by trapping all 4 tigers.
+                </span>
+              </li>
+              <li className="rules-item">
+                <svg className="rules-glyph" viewBox="-22 -22 44 44" aria-hidden="true">
+                  <path d="M 0 -16 L 15 12 Q 17 15 13 15 L -13 15 Q -17 15 -15 12 Z" fill="var(--tiger)" stroke="var(--ink)" strokeWidth="2" />
+                  <line x1="-6" y1="3" x2="6" y2="3" stroke="#fffaf2" strokeWidth="2.2" strokeLinecap="round" />
+                  <line x1="-8" y1="9" x2="8" y2="9" stroke="#fffaf2" strokeWidth="2.2" strokeLinecap="round" />
+                </svg>
+                <span>
+                  <strong>Tigers</strong> slide 1 step or jump over an adjacent goat in a straight line to capture it. 5 captures win.
+                </span>
+              </li>
             </ul>
-            <button className="btn btn-primary" onClick={() => setShowRules(false)}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setShowRules(false)}
+            >
               Got it
             </button>
           </div>
@@ -271,21 +475,49 @@ export const App: React.FC = () => {
       )}
 
       {archive && (
-        <div className="drawer-backdrop" onClick={() => setArchive(null)}>
+        <div
+          className="drawer-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Weekly Puzzle Archive"
+          onClick={() => setArchive(null)}
+        >
           <div className="drawer-sheet" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong>Weekly Puzzle Archive</strong>
-              <button className="btn" onClick={() => setArchive(null)}>Close</button>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem' }}>
+                Weekly Puzzle Archive
+              </strong>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setArchive(null)}
+              >
+                Close
+              </button>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 8 }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
+                gap: 8,
+              }}
+            >
               {archive.map((item) => (
                 <button
                   key={item.id}
+                  type="button"
                   className="btn"
                   style={{
                     height: 'auto',
                     padding: '10px',
-                    textAlign: 'left',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
                     borderColor: item.solved ? 'var(--accent-moss)' : undefined,
                   }}
                   onClick={() => {
@@ -293,8 +525,10 @@ export const App: React.FC = () => {
                     void loadPuzzle(item.number);
                   }}
                 >
-                  <div>#{item.number} · {item.dayLabel}</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                  <div>
+                    #{item.number} · {item.dayLabel}
+                  </div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
                     {KIND_LABEL[item.kind]} {item.solved ? '✓' : ''}
                   </div>
                 </button>

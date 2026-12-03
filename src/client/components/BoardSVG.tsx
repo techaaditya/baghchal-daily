@@ -1,20 +1,31 @@
 import React, { useMemo } from 'react';
-import { boardEdges, colOf, rowOf } from '../../shared/rules';
+import { boardEdges, colOf, coordOf, rowOf } from '../../shared/rules';
 import type { BoardState, HeatmapEntry, Move } from '../../shared/types';
+
+export interface LastMoveVisual {
+  from: number | null;
+  to: number;
+  isCapture?: boolean;
+  isOpponent?: boolean;
+}
 
 interface BoardSVGProps {
   state: BoardState;
   legal: Move[];
   selectedIndex: number | null;
-  lastMove?: { from: number | null; to: number } | null;
+  lastMove?: LastMoveVisual | null;
   shaking?: boolean;
+  solvedGlow?: boolean;
+  compact?: boolean;
   heatmap?: HeatmapEntry[] | null;
   onPointClick: (index: number) => void;
 }
 
-const PAD = 38;
-const STEP = 76;
+const PAD = 42;
+const STEP = 74;
 const VIEW = PAD * 2 + STEP * 4;
+const COLS = ['A', 'B', 'C', 'D', 'E'];
+const ROWS = ['1', '2', '3', '4', '5'];
 
 const ptX = (i: number) => PAD + colOf(i) * STEP;
 const ptY = (i: number) => PAD + rowOf(i) * STEP;
@@ -25,10 +36,21 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
   selectedIndex,
   lastMove,
   shaking = false,
+  solvedGlow = false,
+  compact = false,
   heatmap = null,
   onPointClick,
 }) => {
   const edges = useMemo(() => boardEdges(), []);
+
+  const movableSources = useMemo(() => {
+    const set = new Set<number>();
+    if (state.turn === 'G' && state.hand > 0) return set;
+    for (const m of legal) {
+      if (m.from !== null) set.add(m.from);
+    }
+    return set;
+  }, [legal, state.turn, state.hand]);
 
   const legalTargets = useMemo(() => {
     const set = new Set<number>();
@@ -56,6 +78,24 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
     return map;
   }, [heatmap]);
 
+  const heatmapArrows = useMemo(() => {
+    if (!heatmap) return [];
+    const seen = new Set<string>();
+    const arrows: Array<{ from: number; to: number; isOptimal: boolean }> = [];
+    for (const entry of heatmap.slice(0, 6)) {
+      if (entry.move.startsWith('+')) continue;
+      const [fromStr, toStr] = entry.move.replace('j', '').split('>');
+      const from = Number(fromStr);
+      const to = Number(toStr);
+      const key = `${from}-${to}`;
+      if (!Number.isNaN(from) && !Number.isNaN(to) && !seen.has(key)) {
+        seen.add(key);
+        arrows.push({ from, to, isOptimal: entry.isOptimal });
+      }
+    }
+    return arrows;
+  }, [heatmap]);
+
   return (
     <svg
       viewBox={`0 0 ${VIEW} ${VIEW}`}
@@ -63,18 +103,80 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
       role="grid"
       aria-label="Bagh Chal 5 by 5 board"
     >
+      <defs>
+        <pattern
+          id="lokta-weave"
+          width="24"
+          height="24"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M0 12 Q6 10 12 12 T24 12 M12 0 Q10 6 12 12 T12 24"
+            fill="none"
+            stroke="var(--line-ink)"
+            strokeOpacity="0.04"
+            strokeWidth="1"
+          />
+        </pattern>
+      </defs>
+
+      {/* Lokta parchment frame */}
+      <rect
+        x={8}
+        y={8}
+        width={VIEW - 16}
+        height={VIEW - 16}
+        rx={16}
+        fill="var(--bg-card)"
+        stroke="var(--line-ink)"
+        strokeWidth={2}
+        strokeOpacity={0.38}
+      />
       <rect
         x={12}
         y={12}
         width={VIEW - 24}
         height={VIEW - 24}
-        rx={14}
-        fill="var(--bg-card)"
+        rx={12}
+        fill="url(#lokta-weave)"
         stroke="var(--line-ink)"
-        strokeWidth={2}
-        strokeOpacity={0.35}
+        strokeWidth={1}
+        strokeOpacity={0.14}
       />
 
+      {/* Coordinate labels A-E / 1-5 on full board */}
+      {!compact &&
+        COLS.map((c, idx) => (
+          <text
+            key={c}
+            x={PAD + idx * STEP}
+            y={23}
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="700"
+            fill="var(--ink-muted)"
+            opacity={0.78}
+          >
+            {c}
+          </text>
+        ))}
+      {!compact &&
+        ROWS.map((r, idx) => (
+          <text
+            key={r}
+            x={21}
+            y={PAD + idx * STEP + 4}
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="700"
+            fill="var(--ink-muted)"
+            opacity={0.78}
+          >
+            {r}
+          </text>
+        ))}
+
+      {/* Printed ink lines (56 Bagh Chal edges) */}
       {edges.map(([a, b]) => (
         <line
           key={`${a}-${b}`}
@@ -83,92 +185,171 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
           x2={ptX(b)}
           y2={ptY(b)}
           stroke="var(--line-ink)"
-          strokeWidth={2.2}
+          strokeWidth={2.3}
           strokeLinecap="round"
           strokeOpacity={0.78}
         />
       ))}
 
+      {/* Last move trajectory trail */}
+      {!heatmap && lastMove && lastMove.from !== null && (
+        <line
+          x1={ptX(lastMove.from)}
+          y1={ptY(lastMove.from)}
+          x2={ptX(lastMove.to)}
+          y2={ptY(lastMove.to)}
+          stroke={lastMove.isCapture ? 'var(--tiger)' : 'var(--accent-amber)'}
+          strokeWidth={lastMove.isCapture ? 6 : 4.5}
+          strokeLinecap="round"
+          strokeOpacity={0.55}
+          strokeDasharray={lastMove.isCapture ? '8 5' : undefined}
+        />
+      )}
+
+      {/* Heatmap move-origin trails */}
+      {heatmap &&
+        heatmapArrows.map((a) => (
+          <line
+            key={`hm-${a.from}-${a.to}`}
+            x1={ptX(a.from)}
+            y1={ptY(a.from)}
+            x2={ptX(a.to)}
+            y2={ptY(a.to)}
+            stroke={a.isOptimal ? 'var(--accent-moss)' : 'var(--tiger)'}
+            strokeWidth={a.isOptimal ? 5 : 3.5}
+            strokeLinecap="round"
+            strokeOpacity={a.isOptimal ? 0.65 : 0.38}
+            strokeDasharray={a.isOptimal ? undefined : '5 5'}
+          />
+        ))}
+
+      {/* 25 board intersections and pieces */}
       {state.cells.map((cell, i) => {
         const cx = ptX(i);
         const cy = ptY(i);
         const isSelected = selectedIndex === i;
         const isLegalTarget = legalTargets.has(i);
-        const isLast = lastMove && (lastMove.to === i || lastMove.from === i);
+        const isMovable = !heatmap && selectedIndex === null && movableSources.has(i);
+        const isLastTo = !heatmap && lastMove && lastMove.to === i;
+        const isLastFrom = !heatmap && lastMove && lastMove.from === i;
         const heat = heatmapByTarget.get(i);
-        const label = `Row ${rowOf(i) + 1} Column ${colOf(i) + 1}, ${
-          cell === 'T' ? 'Tiger' : cell === 'G' ? 'Goat' : 'Empty'
-        }`;
+        const coord = coordOf(i);
+        const pieceDesc = cell === 'T' ? 'Tiger' : cell === 'G' ? 'Goat' : 'Empty';
+        const actionHint = isLegalTarget
+          ? ', legal destination'
+          : isSelected
+          ? ', selected'
+          : isMovable
+          ? ', selectable'
+          : '';
+        const label = `${coord} (Row ${rowOf(i) + 1} Col ${colOf(i) + 1}), ${pieceDesc}${actionHint}`;
 
         return (
           <g
             key={i}
             transform={`translate(${cx}, ${cy})`}
-            role="button"
-            tabIndex={0}
-            aria-label={label}
-            onClick={() => onPointClick(i)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onPointClick(i);
-              }
-            }}
-            style={{ cursor: 'pointer' }}
+            role={compact ? undefined : 'button'}
+            tabIndex={compact ? undefined : 0}
+            aria-label={compact ? undefined : label}
+            onClick={compact ? undefined : () => onPointClick(i)}
+            onKeyDown={
+              compact
+                ? undefined
+                : (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onPointClick(i);
+                    }
+                  }
+            }
+            style={{ cursor: compact ? 'default' : 'pointer' }}
           >
-            <circle r={28} fill="transparent" />
-            <circle r={4} fill="var(--line-ink)" opacity={0.65} />
+            {/* Generous touch target */}
+            <circle r={30} fill="transparent" />
+            <circle r={4} fill="var(--line-ink)" opacity={0.68} />
 
-            {isLast && (
+            {/* Last move halo */}
+            {(isLastTo || isLastFrom) && (
               <circle
-                r={22}
-                fill="var(--accent-amber)"
-                fillOpacity={0.2}
-                stroke="var(--accent-amber)"
-                strokeWidth={1.5}
+                r={isLastTo ? 23 : 16}
+                fill={lastMove?.isCapture ? 'var(--tiger)' : 'var(--accent-amber)'}
+                fillOpacity={isLastTo ? 0.22 : 0.14}
+                stroke={lastMove?.isCapture ? 'var(--tiger)' : 'var(--accent-amber)'}
+                strokeWidth={1.6}
+                strokeOpacity={0.75}
               />
             )}
 
+            {/* Subtle selectable ring for active side's movable pieces */}
+            {isMovable && (
+              <circle
+                r={21}
+                fill="none"
+                stroke="var(--accent-indigo)"
+                strokeWidth={1.6}
+                strokeDasharray="4 3"
+                strokeOpacity={0.55}
+              />
+            )}
+
+            {/* Selected piece ring */}
             {isSelected && (
               <circle
-                r={24}
-                fill="none"
+                r={25}
+                fill="var(--accent-indigo)"
+                fillOpacity={0.14}
                 stroke="var(--accent-indigo)"
                 strokeWidth={3}
               />
             )}
 
+            {/* Pulsing legal destination dot */}
             {!heatmap && isLegalTarget && (
               <circle
                 className="legal-pulse"
-                r={11}
+                r={11.5}
                 fill="var(--accent-indigo)"
                 fillOpacity={0.28}
                 stroke="var(--accent-indigo)"
+                strokeWidth={2.6}
+              />
+            )}
+
+            {/* Moss victory lock ring around trapped tigers */}
+            {!heatmap && solvedGlow && cell === 'T' && (
+              <circle
+                className="victory-ring"
+                r={24}
+                fill="var(--accent-moss)"
+                fillOpacity={0.2}
+                stroke="var(--accent-moss)"
                 strokeWidth={2.5}
               />
             )}
 
+            {/* Geometric colorblind-safe Tiger (vermilion triangle + 3 white stripes) */}
             {cell === 'T' && (
-              <g className="piece-group">
+              <g className={`piece-group ${isLastTo ? 'piece-pop' : ''}`}>
                 <path
                   d="M 0 -19 L 18 14 Q 20 18 15 18 L -15 18 Q -20 18 -18 14 Z"
                   fill="var(--tiger)"
                   stroke="var(--ink)"
                   strokeWidth={2}
                 />
-                <line x1={-6} y1={2} x2={6} y2={2} stroke="#fffaf2" strokeWidth={2.2} strokeLinecap="round" />
-                <line x1={-9} y1={8} x2={9} y2={8} stroke="#fffaf2" strokeWidth={2.2} strokeLinecap="round" />
                 <line x1={-4} y1={-4} x2={4} y2={-4} stroke="#fffaf2" strokeWidth={2} strokeLinecap="round" />
+                <line x1={-6.5} y1={2} x2={6.5} y2={2} stroke="#fffaf2" strokeWidth={2.2} strokeLinecap="round" />
+                <line x1={-9.5} y1={8.5} x2={9.5} y2={8.5} stroke="#fffaf2" strokeWidth={2.2} strokeLinecap="round" />
               </g>
             )}
 
+            {/* Geometric colorblind-safe Goat (parchment circle + curved horns) */}
             {cell === 'G' && (
-              <g className="piece-group">
+              <g className={`piece-group ${isLastTo ? 'piece-pop' : ''}`}>
                 <path
-                  d="M -7 -13 L -11 -20 M 7 -13 L 11 -20"
+                  d="M -6 -12 Q -10 -18 -13 -20 M 6 -12 Q 10 -18 13 -20"
+                  fill="none"
                   stroke="var(--ink)"
-                  strokeWidth={2.4}
+                  strokeWidth={2.5}
                   strokeLinecap="round"
                 />
                 <circle
@@ -181,23 +362,49 @@ export const BoardSVG: React.FC<BoardSVGProps> = ({
               </g>
             )}
 
+            {/* Crowd Heatmap + Bot Blunder Pin overlay */}
             {heat && (
               <g>
                 <circle
                   r={22}
                   fill={heat.isOptimal ? 'var(--accent-moss)' : 'var(--tiger)'}
-                  fillOpacity={Math.max(0.24, Math.min(0.75, heat.pct / 100 + 0.2))}
+                  fillOpacity={Math.max(0.28, Math.min(0.82, heat.pct / 100 + 0.25))}
                   stroke={heat.isOptimal ? 'var(--accent-moss)' : 'var(--tiger)'}
-                  strokeWidth={2.5}
+                  strokeWidth={2.6}
                 />
-                <text y={4} textAnchor="middle" fontSize="11" fontWeight="800" fill="#ffffff">
+                <text
+                  y={4}
+                  textAnchor="middle"
+                  fontSize="11.5"
+                  fontWeight="800"
+                  fill="#ffffff"
+                >
                   {heat.pct > 0 ? `${heat.pct}%` : heat.isOptimal ? '✓' : 'AI'}
                 </text>
                 {heat.bots.length > 0 && (
-                  <g transform="translate(0, -24)">
-                    <rect x={-26} y={-10} width={52} height={15} rx={6} fill="var(--ink)" />
-                    <text y={1} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="var(--bg-paper)">
-                      {heat.bots[0]}
+                  <g transform={`translate(0, ${rowOf(i) === 0 ? 27 : -25})`}>
+                    <rect
+                      x={heat.bots.length > 1 ? -34 : -28}
+                      y={-9}
+                      width={heat.bots.length > 1 ? 68 : 56}
+                      height={16}
+                      rx={8}
+                      fill="var(--ink)"
+                      stroke="var(--bg-paper)"
+                      strokeWidth={1.2}
+                    />
+                    <text
+                      y={2}
+                      textAnchor="middle"
+                      fontSize="8.5"
+                      fontWeight="700"
+                      fill="var(--bg-paper)"
+                    >
+                      {heat.bots.length === 3
+                        ? 'All 3 AI'
+                        : heat.bots.length === 2
+                        ? `${heat.bots[0].slice(0, 2)}+${heat.bots[1].slice(0, 2)}`
+                        : heat.bots[0]}
                     </text>
                   </g>
                 )}
