@@ -3,7 +3,6 @@
 A daily tactics puzzle for Nepal's traditional asymmetric board game (**4 Tigers vs. 20 Goats**), built natively for Reddit Interactive Posts using **Devvit Web 0.15**.
 
 - **Play Live on Reddit:** [r/BaghChalDaily](https://www.reddit.com/r/BaghChalDaily/s/3Rm2jpQfSq)
-- **Reddit App Listing:** [developers.reddit.com/apps/bagchal-daily](https://developers.reddit.com/apps/baghchal-daily)
 
 ---
 
