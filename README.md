@@ -1,4 +1,4 @@
-# बाघचाल (Bagh Chal Daily)
+# बाघचाल (BaghChal Daily)
 
 A daily tactics puzzle for Nepal's traditional asymmetric board game (**4 Tigers vs. 20 Goats**), built natively for Reddit Interactive Posts using **Devvit Web 0.15**.
 
